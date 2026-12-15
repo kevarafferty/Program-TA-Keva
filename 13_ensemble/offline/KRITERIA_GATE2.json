@@ -1,0 +1,25 @@
+{
+ "status": "DISETUJUI Keva 14 Des 2026 15.40 WIB, sebelum hasil Gate 2 dibuka.",
+ "ditetapkan": "2026-12-14",
+ "sumber": "Bimbingan 2 (10 Des 2026): Gate 2 opsi A = uji keragaman + kalibrasi ensemble Q offline",
+ "kondisi_keputusan": [
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "D1",
+  "E2"
+ ],
+ "ambang": {
+  "fit_spearman_min": 0.6,
+  "U_relatif_min": 0.01,
+  "kalibrasi_spearman_min": 0.2,
+  "auroc_ood_keputusan_min": 0.6
+ },
+ "penjelasan": {
+  "G2.1 fit": "Q rata-rata ensemble pada (s, a_pi) berkorelasi peringkat >= 0,6 dengan return diskonto Monte Carlo di ID0 seed 15-29 (kepala benar-benar mempelajari nilai pi_Dika).",
+  "G2.2 tidak runtuh": "median U di ID >= 1% simpangan baku return (pelajaran dari pi_ens beta 3: cv 0,03 = kepala identik).",
+  "G2.3 kalibrasi": "U berkorelasi peringkat >= 0,2 dengan galat |Q - G| di ID: ketidakpastian tinggi saat ensemble memang salah.",
+  "G2.4 peka OOD keputusan": "AUROC(U) ID0 vs kondisi keputusan (C1-C4, D1, E2) >= 0,6 per frame."
+ }
+}

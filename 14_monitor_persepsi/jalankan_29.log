@@ -1,0 +1,391 @@
+[07:19:00] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:19:01] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:19:01] A1_t1_konstan: 30 episode
+[07:19:43] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:19:43] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:19:43] A1_t1_konstan: 30 episode
+[07:20:55] A1_t2_konstan: 30 episode
+[07:22:23] A1_t2_transisi: 30 episode
+[07:22:41] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:22:41] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:22:41] A1_t1_konstan: 30 episode
+[07:22:41] A1_t2_konstan: 30 episode
+[07:22:42] A1_t2_transisi: 30 episode
+[07:24:07] A1_t3_konstan: 30 episode
+[07:26:40] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:26:40] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:26:40] A1_t1_konstan: 30 episode
+[07:26:41] A1_t2_konstan: 30 episode
+[07:26:41] A1_t2_transisi: 30 episode
+[07:26:41] A1_t3_konstan: 30 episode
+[07:26:44] A2_t1_konstan: 30 episode
+[07:28:14] A2_t2_konstan: 30 episode
+[07:31:28] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:31:29] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:31:29] A1_t1_konstan: 30 episode
+[07:31:29] A1_t2_konstan: 30 episode
+[07:31:29] A1_t2_transisi: 30 episode
+[07:31:29] A1_t3_konstan: 30 episode
+[07:31:30] A2_t1_konstan: 30 episode
+[07:31:30] A2_t2_konstan: 30 episode
+[07:33:14] A2_t2_transisi: 30 episode
+[07:34:26] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:34:26] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:34:26] A1_t1_konstan: 30 episode
+[07:34:27] A1_t2_konstan: 30 episode
+[07:34:27] A1_t2_transisi: 30 episode
+[07:34:27] A1_t3_konstan: 30 episode
+[07:34:27] A2_t1_konstan: 30 episode
+[07:34:28] A2_t2_konstan: 30 episode
+[07:34:28] A2_t2_transisi: 30 episode
+[07:35:17] A2_t3_konstan: 30 episode
+[07:37:16] A3_t1_konstan: 30 episode
+[07:37:22] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:37:23] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:37:23] A1_t1_konstan: 30 episode
+[07:37:23] A1_t2_konstan: 30 episode
+[07:37:23] A1_t2_transisi: 30 episode
+[07:37:24] A1_t3_konstan: 30 episode
+[07:37:24] A2_t1_konstan: 30 episode
+[07:37:24] A2_t2_konstan: 30 episode
+[07:37:25] A2_t2_transisi: 30 episode
+[07:37:25] A2_t3_konstan: 30 episode
+[07:37:26] A3_t1_konstan: 30 episode
+[07:39:21] A3_t2_konstan: 30 episode
+[07:40:20] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:40:20] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:40:20] A1_t1_konstan: 30 episode
+[07:40:21] A1_t2_konstan: 30 episode
+[07:40:21] A1_t2_transisi: 30 episode
+[07:40:21] A1_t3_konstan: 30 episode
+[07:40:22] A2_t1_konstan: 30 episode
+[07:40:22] A2_t2_konstan: 30 episode
+[07:40:22] A2_t2_transisi: 30 episode
+[07:40:22] A2_t3_konstan: 30 episode
+[07:40:23] A3_t1_konstan: 30 episode
+[07:40:23] A3_t2_konstan: 30 episode
+[07:41:22] A3_t2_transisi: 30 episode
+[07:43:14] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:43:14] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:43:14] A1_t1_konstan: 30 episode
+[07:43:14] A1_t2_konstan: 30 episode
+[07:43:15] A1_t2_transisi: 30 episode
+[07:43:15] A1_t3_konstan: 30 episode
+[07:43:15] A2_t1_konstan: 30 episode
+[07:43:15] A2_t2_konstan: 30 episode
+[07:43:16] A2_t2_transisi: 30 episode
+[07:43:16] A2_t3_konstan: 30 episode
+[07:43:16] A3_t1_konstan: 30 episode
+[07:43:16] A3_t2_konstan: 30 episode
+[07:43:17] A3_t2_transisi: 30 episode
+[07:43:21] A3_t3_konstan: 30 episode
+[07:45:31] A4_t2_konstan: 30 episode
+[07:46:10] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:46:10] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:46:10] A1_t1_konstan: 30 episode
+[07:46:12] A1_t2_konstan: 30 episode
+[07:46:12] A1_t2_transisi: 30 episode
+[07:46:12] A1_t3_konstan: 30 episode
+[07:46:13] A2_t1_konstan: 30 episode
+[07:46:13] A2_t2_konstan: 30 episode
+[07:46:14] A2_t2_transisi: 30 episode
+[07:46:14] A2_t3_konstan: 30 episode
+[07:46:15] A3_t1_konstan: 30 episode
+[07:46:15] A3_t2_konstan: 30 episode
+[07:46:15] A3_t2_transisi: 30 episode
+[07:46:16] A3_t3_konstan: 30 episode
+[07:46:16] A4_t2_konstan: 30 episode
+[07:47:57] A5_t2_konstan: 30 episode
+[07:49:05] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:49:05] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:49:05] A1_t1_konstan: 30 episode
+[07:49:06] A1_t2_konstan: 30 episode
+[07:49:07] A1_t2_transisi: 30 episode
+[07:49:08] A1_t3_konstan: 30 episode
+[07:49:08] A2_t1_konstan: 30 episode
+[07:49:08] A2_t2_konstan: 30 episode
+[07:49:09] A2_t2_transisi: 30 episode
+[07:49:09] A2_t3_konstan: 30 episode
+[07:49:10] A3_t1_konstan: 30 episode
+[07:49:10] A3_t2_konstan: 30 episode
+[07:49:10] A3_t2_transisi: 30 episode
+[07:49:11] A3_t3_konstan: 30 episode
+[07:49:11] A4_t2_konstan: 30 episode
+[07:49:12] A5_t2_konstan: 30 episode
+[07:51:01] A5_t2_transisi: 30 episode
+[07:52:08] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:52:08] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:52:08] A1_t1_konstan: 30 episode
+[07:52:09] A1_t2_konstan: 30 episode
+[07:52:09] A1_t2_transisi: 30 episode
+[07:52:09] A1_t3_konstan: 30 episode
+[07:52:10] A2_t1_konstan: 30 episode
+[07:52:10] A2_t2_konstan: 30 episode
+[07:52:10] A2_t2_transisi: 30 episode
+[07:52:10] A2_t3_konstan: 30 episode
+[07:52:11] A3_t1_konstan: 30 episode
+[07:52:11] A3_t2_konstan: 30 episode
+[07:52:11] A3_t2_transisi: 30 episode
+[07:52:12] A3_t3_konstan: 30 episode
+[07:52:12] A4_t2_konstan: 30 episode
+[07:52:12] A5_t2_konstan: 30 episode
+[07:52:13] A5_t2_transisi: 30 episode
+[07:54:01] A6_t2_konstan: 30 episode
+[07:55:01] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:55:01] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:55:01] A1_t1_konstan: 30 episode
+[07:55:02] A1_t2_konstan: 30 episode
+[07:55:03] A1_t2_transisi: 30 episode
+[07:55:03] A1_t3_konstan: 30 episode
+[07:55:03] A2_t1_konstan: 30 episode
+[07:55:04] A2_t2_konstan: 30 episode
+[07:55:04] A2_t2_transisi: 30 episode
+[07:55:04] A2_t3_konstan: 30 episode
+[07:55:05] A3_t1_konstan: 30 episode
+[07:55:05] A3_t2_konstan: 30 episode
+[07:55:06] A3_t2_transisi: 30 episode
+[07:55:06] A3_t3_konstan: 30 episode
+[07:55:06] A4_t2_konstan: 30 episode
+[07:55:06] A5_t2_konstan: 30 episode
+[07:55:07] A5_t2_transisi: 30 episode
+[07:55:07] A6_t2_konstan: 30 episode
+[07:56:50] C1_t1_konstan: 30 episode
+[07:57:57] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[07:57:57] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[07:57:57] A1_t1_konstan: 30 episode
+[07:57:58] A1_t2_konstan: 30 episode
+[07:57:58] A1_t2_transisi: 30 episode
+[07:57:58] A1_t3_konstan: 30 episode
+[07:57:59] A2_t1_konstan: 30 episode
+[07:57:59] A2_t2_konstan: 30 episode
+[07:58:00] A2_t2_transisi: 30 episode
+[07:58:00] A2_t3_konstan: 30 episode
+[07:58:00] A3_t1_konstan: 30 episode
+[07:58:01] A3_t2_konstan: 30 episode
+[07:58:01] A3_t2_transisi: 30 episode
+[07:58:01] A3_t3_konstan: 30 episode
+[07:58:02] A4_t2_konstan: 30 episode
+[07:58:02] A5_t2_konstan: 30 episode
+[07:58:02] A5_t2_transisi: 30 episode
+[07:58:02] A6_t2_konstan: 30 episode
+[07:58:03] C1_t1_konstan: 30 episode
+[07:59:34] C2_t1_konstan: 30 episode
+[07:59:57] C2_t3_konstan: 30 episode
+[08:00:08] C3_t2_konstan: 30 episode
+[08:00:50] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[08:00:50] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[08:00:50] A1_t1_konstan: 30 episode
+[08:00:51] A1_t2_konstan: 30 episode
+[08:00:51] A1_t2_transisi: 30 episode
+[08:00:52] A1_t3_konstan: 30 episode
+[08:00:52] A2_t1_konstan: 30 episode
+[08:00:52] A2_t2_konstan: 30 episode
+[08:00:52] A2_t2_transisi: 30 episode
+[08:00:53] A2_t3_konstan: 30 episode
+[08:00:53] A3_t1_konstan: 30 episode
+[08:00:53] A3_t2_konstan: 30 episode
+[08:00:54] A3_t2_transisi: 30 episode
+[08:00:54] A3_t3_konstan: 30 episode
+[08:00:54] A4_t2_konstan: 30 episode
+[08:00:54] A5_t2_konstan: 30 episode
+[08:00:55] A5_t2_transisi: 30 episode
+[08:00:55] A6_t2_konstan: 30 episode
+[08:00:55] C1_t1_konstan: 30 episode
+[08:00:55] C2_t1_konstan: 30 episode
+[08:00:56] C2_t3_konstan: 30 episode
+[08:00:57] C3_t2_konstan: 30 episode
+[08:03:21] C4_t3_konstan: 30 episode
+[08:03:45] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[08:03:45] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[08:03:45] A1_t1_konstan: 30 episode
+[08:03:46] A1_t2_konstan: 30 episode
+[08:03:46] A1_t2_transisi: 30 episode
+[08:03:47] A1_t3_konstan: 30 episode
+[08:03:47] A2_t1_konstan: 30 episode
+[08:03:47] A2_t2_konstan: 30 episode
+[08:03:48] A2_t2_transisi: 30 episode
+[08:03:48] A2_t3_konstan: 30 episode
+[08:03:48] A3_t1_konstan: 30 episode
+[08:03:49] A3_t2_konstan: 30 episode
+[08:03:49] A3_t2_transisi: 30 episode
+[08:03:49] A3_t3_konstan: 30 episode
+[08:03:49] A4_t2_konstan: 30 episode
+[08:03:50] A5_t2_konstan: 30 episode
+[08:03:50] A5_t2_transisi: 30 episode
+[08:03:50] A6_t2_konstan: 30 episode
+[08:03:50] C1_t1_konstan: 30 episode
+[08:03:51] C2_t1_konstan: 30 episode
+[08:03:51] C2_t3_konstan: 30 episode
+[08:03:51] C3_t2_konstan: 30 episode
+[08:03:52] C4_t3_konstan: 30 episode
+[08:06:03] D1_t1_konstan: 30 episode
+[08:06:39] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[08:06:39] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[08:06:39] A1_t1_konstan: 30 episode
+[08:06:40] A1_t2_konstan: 30 episode
+[08:06:40] A1_t2_transisi: 30 episode
+[08:06:40] A1_t3_konstan: 30 episode
+[08:06:41] A2_t1_konstan: 30 episode
+[08:06:41] A2_t2_konstan: 30 episode
+[08:06:41] A2_t2_transisi: 30 episode
+[08:06:42] A2_t3_konstan: 30 episode
+[08:06:42] A3_t1_konstan: 30 episode
+[08:06:42] A3_t2_konstan: 30 episode
+[08:06:43] A3_t2_transisi: 30 episode
+[08:06:43] A3_t3_konstan: 30 episode
+[08:06:43] A4_t2_konstan: 30 episode
+[08:06:43] A5_t2_konstan: 30 episode
+[08:06:43] A5_t2_transisi: 30 episode
+[08:06:44] A6_t2_konstan: 30 episode
+[08:06:44] C1_t1_konstan: 30 episode
+[08:06:44] C2_t1_konstan: 30 episode
+[08:06:44] C2_t3_konstan: 30 episode
+[08:06:45] C3_t2_konstan: 30 episode
+[08:06:45] C4_t3_konstan: 30 episode
+[08:06:45] D1_t1_konstan: 30 episode
+[08:08:47] E1_t1_konstan: 30 episode
+[08:09:34] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[08:09:35] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[08:09:35] A1_t1_konstan: 30 episode
+[08:09:35] A1_t2_konstan: 30 episode
+[08:09:36] A1_t2_transisi: 30 episode
+[08:09:36] A1_t3_konstan: 30 episode
+[08:09:37] A2_t1_konstan: 30 episode
+[08:09:37] A2_t2_konstan: 30 episode
+[08:09:37] A2_t2_transisi: 30 episode
+[08:09:38] A2_t3_konstan: 30 episode
+[08:09:38] A3_t1_konstan: 30 episode
+[08:09:38] A3_t2_konstan: 30 episode
+[08:09:39] A3_t2_transisi: 30 episode
+[08:09:39] A3_t3_konstan: 30 episode
+[08:09:39] A4_t2_konstan: 30 episode
+[08:09:39] A5_t2_konstan: 30 episode
+[08:09:40] A5_t2_transisi: 30 episode
+[08:09:40] A6_t2_konstan: 30 episode
+[08:09:40] C1_t1_konstan: 30 episode
+[08:09:40] C2_t1_konstan: 30 episode
+[08:09:41] C2_t3_konstan: 30 episode
+[08:09:41] C3_t2_konstan: 30 episode
+[08:09:41] C4_t3_konstan: 30 episode
+[08:09:41] D1_t1_konstan: 30 episode
+[08:09:42] E1_t1_konstan: 30 episode
+[08:11:30] E2_t1_konstan: 30 episode
+[08:11:58] ID0_t1_konstan: 30 episode
+[08:12:29] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[08:12:29] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[08:12:29] A1_t1_konstan: 30 episode
+[08:12:30] A1_t2_konstan: 30 episode
+[08:12:31] A1_t2_transisi: 30 episode
+[08:12:31] A1_t3_konstan: 30 episode
+[08:12:31] A2_t1_konstan: 30 episode
+[08:12:32] A2_t2_konstan: 30 episode
+[08:12:32] A2_t2_transisi: 30 episode
+[08:12:32] A2_t3_konstan: 30 episode
+[08:12:33] A3_t1_konstan: 30 episode
+[08:12:33] A3_t2_konstan: 30 episode
+[08:12:34] A3_t2_transisi: 30 episode
+[08:12:34] A3_t3_konstan: 30 episode
+[08:12:34] A4_t2_konstan: 30 episode
+[08:12:35] A5_t2_konstan: 30 episode
+[08:12:35] A5_t2_transisi: 30 episode
+[08:12:35] A6_t2_konstan: 30 episode
+[08:12:36] C1_t1_konstan: 30 episode
+[08:12:36] C2_t1_konstan: 30 episode
+[08:12:36] C2_t3_konstan: 30 episode
+[08:12:36] C3_t2_konstan: 30 episode
+[08:12:37] C4_t3_konstan: 30 episode
+[08:12:37] D1_t1_konstan: 30 episode
+[08:12:37] E1_t1_konstan: 30 episode
+[08:12:38] E2_t1_konstan: 30 episode
+[08:12:38] ID0_t1_konstan: 30 episode
+[08:13:30] REG_t1_konstan: 30 episode
+[08:15:25] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[08:15:25] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[08:15:25] A1_t1_konstan: 30 episode
+[08:15:26] A1_t2_konstan: 30 episode
+[08:15:26] A1_t2_transisi: 30 episode
+[08:15:26] A1_t3_konstan: 30 episode
+[08:15:26] A2_t1_konstan: 30 episode
+[08:15:27] A2_t2_konstan: 30 episode
+[08:15:27] A2_t2_transisi: 30 episode
+[08:15:27] A2_t3_konstan: 30 episode
+[08:15:28] A3_t1_konstan: 30 episode
+[08:15:28] A3_t2_konstan: 30 episode
+[08:15:28] A3_t2_transisi: 30 episode
+[08:15:29] A3_t3_konstan: 30 episode
+[08:15:29] A4_t2_konstan: 30 episode
+[08:15:29] A5_t2_konstan: 30 episode
+[08:15:29] A5_t2_transisi: 30 episode
+[08:15:30] A6_t2_konstan: 30 episode
+[08:15:30] C1_t1_konstan: 30 episode
+[08:15:30] C2_t1_konstan: 30 episode
+[08:15:30] C2_t3_konstan: 30 episode
+[08:15:31] C3_t2_konstan: 30 episode
+[08:15:31] C4_t3_konstan: 30 episode
+[08:15:31] D1_t1_konstan: 30 episode
+[08:15:31] E1_t1_konstan: 30 episode
+[08:15:32] E2_t1_konstan: 30 episode
+[08:15:32] ID0_t1_konstan: 30 episode
+[08:15:32] REG_t1_konstan: 30 episode
+[08:16:26] REG_t2_konstan: 30 episode
+[08:18:18] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[08:18:18] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[08:18:18] A1_t1_konstan: 30 episode
+[08:18:19] A1_t2_konstan: 30 episode
+[08:18:19] A1_t2_transisi: 30 episode
+[08:18:20] A1_t3_konstan: 30 episode
+[08:18:20] A2_t1_konstan: 30 episode
+[08:18:20] A2_t2_konstan: 30 episode
+[08:18:21] A2_t2_transisi: 30 episode
+[08:18:21] A2_t3_konstan: 30 episode
+[08:18:21] A3_t1_konstan: 30 episode
+[08:18:22] A3_t2_konstan: 30 episode
+[08:18:22] A3_t2_transisi: 30 episode
+[08:18:22] A3_t3_konstan: 30 episode
+[08:18:23] A4_t2_konstan: 30 episode
+[08:18:23] A5_t2_konstan: 30 episode
+[08:18:23] A5_t2_transisi: 30 episode
+[08:18:23] A6_t2_konstan: 30 episode
+[08:18:24] C1_t1_konstan: 30 episode
+[08:18:24] C2_t1_konstan: 30 episode
+[08:18:24] C2_t3_konstan: 30 episode
+[08:18:24] C3_t2_konstan: 30 episode
+[08:18:25] C4_t3_konstan: 30 episode
+[08:18:25] D1_t1_konstan: 30 episode
+[08:18:25] E1_t1_konstan: 30 episode
+[08:18:26] E2_t1_konstan: 30 episode
+[08:18:26] ID0_t1_konstan: 30 episode
+[08:18:26] REG_t1_konstan: 30 episode
+[08:18:26] REG_t2_konstan: 30 episode
+[08:19:17] REG_t3_konstan: 30 episode
+[08:21:15] 28 kondisi: A1_t1_konstan, A1_t2_konstan, A1_t2_transisi, A1_t3_konstan, A2_t1_konstan, A2_t2_konstan, A2_t2_transisi, A2_t3_konstan, A3_t1_konstan, A3_t2_konstan, A3_t2_transisi, A3_t3_konstan, A4_t2_konstan, A5_t2_konstan, A5_t2_transisi, A6_t2_konstan, C1_t1_konstan, C2_t1_konstan, C2_t3_konstan, C3_t2_konstan, C4_t3_konstan, D1_t1_konstan, E1_t1_konstan, E2_t1_konstan, ID0_t1_konstan, REG_t1_konstan, REG_t2_konstan, REG_t3_konstan
+[08:21:15] Mahalanobis: fit dari 8395 frame ID0 seed 0–14
+[08:21:15] A1_t1_konstan: 30 episode
+[08:21:16] A1_t2_konstan: 30 episode
+[08:21:16] A1_t2_transisi: 30 episode
+[08:21:16] A1_t3_konstan: 30 episode
+[08:21:17] A2_t1_konstan: 30 episode
+[08:21:17] A2_t2_konstan: 30 episode
+[08:21:17] A2_t2_transisi: 30 episode
+[08:21:18] A2_t3_konstan: 30 episode
+[08:21:18] A3_t1_konstan: 30 episode
+[08:21:18] A3_t2_konstan: 30 episode
+[08:21:19] A3_t2_transisi: 30 episode
+[08:21:19] A3_t3_konstan: 30 episode
+[08:21:19] A4_t2_konstan: 30 episode
+[08:21:19] A5_t2_konstan: 30 episode
+[08:21:20] A5_t2_transisi: 30 episode
+[08:21:20] A6_t2_konstan: 30 episode
+[08:21:20] C1_t1_konstan: 30 episode
+[08:21:20] C2_t1_konstan: 30 episode
+[08:21:21] C2_t3_konstan: 30 episode
+[08:21:21] C3_t2_konstan: 30 episode
+[08:21:21] C4_t3_konstan: 30 episode
+[08:21:21] D1_t1_konstan: 30 episode
+[08:21:22] E1_t1_konstan: 30 episode
+[08:21:22] E2_t1_konstan: 30 episode
+[08:21:22] ID0_t1_konstan: 30 episode
+[08:21:22] REG_t1_konstan: 30 episode
+[08:21:23] REG_t2_konstan: 30 episode
+[08:21:23] REG_t3_konstan: 30 episode
+[08:23:25] SELESAI → /sessions/rcw-01kubb3jwd3vmy1oz6quuejw/mnt/Tugas Akhir 102284tf/Program TA Keva/14_monitor_persepsi/hasil

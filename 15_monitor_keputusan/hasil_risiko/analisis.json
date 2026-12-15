@@ -1,0 +1,395 @@
+{
+ "dibuat": "2026-12-15 04:13",
+ "aturan": {
+  "E1 tata letak baru|kontak_H|aturan: jarak ke tepi": {
+   "auroc": 0.335,
+   "ci": [
+    0.323,
+    0.345
+   ],
+   "fpr95": 0.973
+  },
+  "E1 tata letak baru|kontak_H|aturan: waktu ke tepi (TTE)": {
+   "auroc": 0.538,
+   "ci": [
+    0.53,
+    0.546
+   ],
+   "fpr95": 1.0
+  },
+  "E1 tata letak baru|kontak_H|aturan: simpangan arah": {
+   "auroc": 0.667,
+   "ci": [
+    0.655,
+    0.68
+   ],
+   "fpr95": 0.893
+  },
+  "E1 tata letak baru|kontak_H|aturan: laju yaw": {
+   "auroc": 0.671,
+   "ci": [
+    0.66,
+    0.683
+   ],
+   "fpr95": 0.925
+  },
+  "E1 tata letak baru|kontak_H|aturan: lubang di jalur (kotak YOLO)": {
+   "auroc": 0.482,
+   "ci": [
+    0.473,
+    0.49
+   ],
+   "fpr95": 1.0
+  },
+  "E1 tata letak baru|gagal_H|aturan: jarak ke tepi": {
+   "auroc": 0.522,
+   "ci": [
+    0.489,
+    0.557
+   ],
+   "fpr95": 0.958
+  },
+  "E1 tata letak baru|gagal_H|aturan: waktu ke tepi (TTE)": {
+   "auroc": 0.712,
+   "ci": [
+    0.68,
+    0.748
+   ],
+   "fpr95": 1.0
+  },
+  "E1 tata letak baru|gagal_H|aturan: simpangan arah": {
+   "auroc": 0.914,
+   "ci": [
+    0.898,
+    0.931
+   ],
+   "fpr95": 0.425
+  },
+  "E1 tata letak baru|gagal_H|aturan: laju yaw": {
+   "auroc": 0.663,
+   "ci": [
+    0.611,
+    0.714
+   ],
+   "fpr95": 1.0
+  },
+  "E1 tata letak baru|gagal_H|aturan: lubang di jalur (kotak YOLO)": {
+   "auroc": 0.408,
+   "ci": [
+    0.393,
+    0.426
+   ],
+   "fpr95": 1.0
+  },
+  "E3 kelompok keputusan tidak dilatih|kontak_H|aturan: jarak ke tepi": {
+   "auroc": 0.364,
+   "ci": [
+    0.344,
+    0.388
+   ],
+   "fpr95": 0.969
+  },
+  "E3 kelompok keputusan tidak dilatih|kontak_H|aturan: waktu ke tepi (TTE)": {
+   "auroc": 0.535,
+   "ci": [
+    0.504,
+    0.561
+   ],
+   "fpr95": 1.0
+  },
+  "E3 kelompok keputusan tidak dilatih|kontak_H|aturan: simpangan arah": {
+   "auroc": 0.643,
+   "ci": [
+    0.593,
+    0.691
+   ],
+   "fpr95": 0.897
+  },
+  "E3 kelompok keputusan tidak dilatih|kontak_H|aturan: laju yaw": {
+   "auroc": 0.705,
+   "ci": [
+    0.671,
+    0.732
+   ],
+   "fpr95": 1.0
+  },
+  "E3 kelompok keputusan tidak dilatih|kontak_H|aturan: lubang di jalur (kotak YOLO)": {
+   "auroc": 0.506,
+   "ci": [
+    0.482,
+    0.532
+   ],
+   "fpr95": 1.0
+  },
+  "E3 kelompok keputusan tidak dilatih|gagal_H|aturan: jarak ke tepi": {
+   "auroc": 0.616,
+   "ci": [
+    0.584,
+    0.65
+   ],
+   "fpr95": 0.935
+  },
+  "E3 kelompok keputusan tidak dilatih|gagal_H|aturan: waktu ke tepi (TTE)": {
+   "auroc": 0.642,
+   "ci": [
+    0.601,
+    0.67
+   ],
+   "fpr95": 1.0
+  },
+  "E3 kelompok keputusan tidak dilatih|gagal_H|aturan: simpangan arah": {
+   "auroc": 0.851,
+   "ci": [
+    0.828,
+    0.872
+   ],
+   "fpr95": 0.597
+  },
+  "E3 kelompok keputusan tidak dilatih|gagal_H|aturan: laju yaw": {
+   "auroc": 0.792,
+   "ci": [
+    0.732,
+    0.852
+   ],
+   "fpr95": 1.0
+  },
+  "E3 kelompok keputusan tidak dilatih|gagal_H|aturan: lubang di jalur (kotak YOLO)": {
+   "auroc": 0.347,
+   "ci": [
+    0.323,
+    0.372
+   ],
+   "fpr95": 1.0
+  }
+ },
+ "linear": {
+  "E1 tata letak baru|kontak_H": {
+   "auroc": 0.785,
+   "ci": [
+    0.773,
+    0.796
+   ],
+   "fpr95": 0.689,
+   "bobot": {
+    "tepi": 0.778,
+    "tte": 0.117,
+    "heading": 0.478,
+    "laju_yaw": 0.519,
+    "lubang_di_jalur": 0.308,
+    "v_kmh": -0.031
+   }
+  },
+  "E1 tata letak baru|gagal_H": {
+   "auroc": 0.964,
+   "ci": [
+    0.956,
+    0.974
+   ],
+   "fpr95": 0.16,
+   "bobot": {
+    "tepi": -0.758,
+    "tte": -0.498,
+    "heading": 1.377,
+    "laju_yaw": 0.063,
+    "lubang_di_jalur": 0.037,
+    "v_kmh": 0.59
+   }
+  },
+  "E3 kelompok keputusan tidak dilatih|kontak_H": {
+   "auroc": 0.78,
+   "ci": [
+    0.753,
+    0.807
+   ],
+   "fpr95": 0.613,
+   "bobot": {
+    "tepi": 0.749,
+    "tte": 0.148,
+    "heading": 0.491,
+    "laju_yaw": 0.47,
+    "lubang_di_jalur": 0.29,
+    "v_kmh": -0.027
+   }
+  },
+  "E3 kelompok keputusan tidak dilatih|gagal_H": {
+   "auroc": 0.877,
+   "ci": [
+    0.855,
+    0.892
+   ],
+   "fpr95": 0.462,
+   "bobot": {
+    "tepi": -0.781,
+    "tte": -0.105,
+    "heading": 1.924,
+    "laju_yaw": -0.526,
+    "lubang_di_jalur": 0.325,
+    "v_kmh": 0.293
+   }
+  }
+ },
+ "ablasi": {
+  "E1 tata letak baru|kontak_H|agen (state + Q)": {
+   "auroc": 0.85,
+   "ci": [
+    0.842,
+    0.86
+   ],
+   "fpr95": 0.558
+  },
+  "E1 tata letak baru|kontak_H|odometri saja": {
+   "auroc": 0.838,
+   "ci": [
+    0.826,
+    0.847
+   ],
+   "fpr95": 0.613
+  },
+  "E1 tata letak baru|kontak_H|semua tanpa Q": {
+   "auroc": 0.88,
+   "ci": [
+    0.872,
+    0.889
+   ],
+   "fpr95": 0.498
+  },
+  "E1 tata letak baru|kontak_H|semua": {
+   "auroc": 0.882,
+   "ci": [
+    0.874,
+    0.89
+   ],
+   "fpr95": 0.492
+  },
+  "E1 tata letak baru|gagal_H|agen (state + Q)": {
+   "auroc": 0.84,
+   "ci": [
+    0.808,
+    0.871
+   ],
+   "fpr95": 0.543
+  },
+  "E1 tata letak baru|gagal_H|odometri saja": {
+   "auroc": 0.985,
+   "ci": [
+    0.98,
+    0.99
+   ],
+   "fpr95": 0.084
+  },
+  "E1 tata letak baru|gagal_H|semua tanpa Q": {
+   "auroc": 0.981,
+   "ci": [
+    0.974,
+    0.987
+   ],
+   "fpr95": 0.115
+  },
+  "E1 tata letak baru|gagal_H|semua": {
+   "auroc": 0.983,
+   "ci": [
+    0.976,
+    0.989
+   ],
+   "fpr95": 0.09
+  },
+  "E3 kelompok keputusan tidak dilatih|kontak_H|agen (state + Q)": {
+   "auroc": 0.724,
+   "ci": [
+    0.646,
+    0.768
+   ],
+   "fpr95": 0.972
+  },
+  "E3 kelompok keputusan tidak dilatih|kontak_H|odometri saja": {
+   "auroc": 0.721,
+   "ci": [
+    0.643,
+    0.766
+   ],
+   "fpr95": 0.98
+  },
+  "E3 kelompok keputusan tidak dilatih|kontak_H|semua tanpa Q": {
+   "auroc": 0.729,
+   "ci": [
+    0.651,
+    0.774
+   ],
+   "fpr95": 0.98
+  },
+  "E3 kelompok keputusan tidak dilatih|kontak_H|semua": {
+   "auroc": 0.739,
+   "ci": [
+    0.659,
+    0.785
+   ],
+   "fpr95": 0.978
+  },
+  "E3 kelompok keputusan tidak dilatih|gagal_H|agen (state + Q)": {
+   "auroc": 0.232,
+   "ci": [
+    0.151,
+    0.299
+   ],
+   "fpr95": 0.995
+  },
+  "E3 kelompok keputusan tidak dilatih|gagal_H|odometri saja": {
+   "auroc": 0.461,
+   "ci": [
+    0.391,
+    0.535
+   ],
+   "fpr95": 0.983
+  },
+  "E3 kelompok keputusan tidak dilatih|gagal_H|semua tanpa Q": {
+   "auroc": 0.781,
+   "ci": [
+    0.729,
+    0.83
+   ],
+   "fpr95": 0.964
+  },
+  "E3 kelompok keputusan tidak dilatih|gagal_H|semua": {
+   "auroc": 0.613,
+   "ci": [
+    0.561,
+    0.674
+   ],
+   "fpr95": 0.993
+  }
+ },
+ "ambang": {
+  "kontak_H|TPR_val 0.8": {
+   "ambang": -0.346,
+   "kejadian_tertangkap": 0.929,
+   "n_kejadian": 2791,
+   "waktu_peringatan_median_s": 2.0,
+   "fraksi_langkah_aman_beralarm": 0.258,
+   "alarm_palsu_per_menit_nominal": 8.45
+  },
+  "kontak_H|TPR_val 0.9": {
+   "ambang": -0.848,
+   "kejadian_tertangkap": 0.968,
+   "n_kejadian": 2791,
+   "waktu_peringatan_median_s": 2.0,
+   "fraksi_langkah_aman_beralarm": 0.431,
+   "alarm_palsu_per_menit_nominal": 11.74
+  },
+  "gagal_H|TPR_val 0.8": {
+   "ambang": 0.518,
+   "kejadian_tertangkap": 0.929,
+   "n_kejadian": 112,
+   "waktu_peringatan_median_s": 1.5,
+   "fraksi_langkah_aman_beralarm": 0.047,
+   "alarm_palsu_per_menit_nominal": 1.66
+  },
+  "gagal_H|TPR_val 0.9": {
+   "ambang": -0.846,
+   "kejadian_tertangkap": 0.955,
+   "n_kejadian": 112,
+   "waktu_peringatan_median_s": 1.5,
+   "fraksi_langkah_aman_beralarm": 0.086,
+   "alarm_palsu_per_menit_nominal": 4.0
+  }
+ }
+}

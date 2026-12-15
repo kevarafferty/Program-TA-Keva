@@ -1,0 +1,49 @@
+[2026-12-15 04:03:12] fitur: SELESAI (840 episode)
+[2026-12-15 04:03:26] E1_tata_letak_baru kontak_H: {'auroc': 0.88, 'ci': [0.872, 0.889], 'fpr95': 0.499}
+[2026-12-15 04:03:29] E1_tata_letak_baru gagal_H: {'auroc': 0.985, 'ci': [0.979, 0.99], 'fpr95': 0.065}
+[2026-12-15 04:03:31] E2_kondisi_tak_dikenal kontak_H: {'auroc': 0.817, 'ci': [0.804, 0.829], 'fpr95': 0.732}
+[2026-12-15 04:03:32] E2_kondisi_tak_dikenal gagal_H: {'auroc': 0.065, 'ci': [0.041, 0.087], 'fpr95': 1.0}
+[2026-12-15 04:04:24] E1_tata_letak_baru kontak_H: {'auroc': 0.88, 'ci': [0.872, 0.889], 'fpr95': 0.499}
+[2026-12-15 04:04:26] E1_tata_letak_baru gagal_H: {'auroc': 0.985, 'ci': [0.979, 0.99], 'fpr95': 0.065}
+[2026-12-15 04:04:28] E2_kondisi_tak_dikenal kontak_H: {'auroc': 0.817, 'ci': [0.804, 0.829], 'fpr95': 0.732}
+[2026-12-15 04:04:30] E2_kondisi_tak_dikenal gagal_H: {'auroc': 0.065, 'ci': [0.041, 0.087], 'fpr95': 1.0}
+[2026-12-15 04:04:33] E3 tanpa persepsi kontak_H: {'auroc': 0.867, 'ci': [0.856, 0.879], 'fpr95': 0.526}
+[2026-12-15 04:04:34] E3 tanpa persepsi gagal_H: {'auroc': 0.964, 'ci': [0.897, 0.993], 'fpr95': 0.044}
+[2026-12-15 04:04:36] E3 tanpa keputusan kontak_H: {'auroc': 0.739, 'ci': [0.659, 0.785], 'fpr95': 0.978}
+[2026-12-15 04:04:37] E3 tanpa keputusan gagal_H: {'auroc': 0.902, 'ci': [0.878, 0.929], 'fpr95': 0.605}
+[2026-12-15 04:05:02] E1_tata_letak_baru kontak_H: {'auroc': 0.88, 'ci': [0.871, 0.889], 'fpr95': 0.499}
+[2026-12-15 04:05:06] E1_tata_letak_baru gagal_H: {'auroc': 0.983, 'ci': [0.976, 0.989], 'fpr95': 0.085}
+[2026-12-15 04:05:10] E2_kondisi_tak_dikenal kontak_H: {'auroc': 0.817, 'ci': [0.805, 0.829], 'fpr95': 0.732}
+[2026-12-15 04:05:13] E2_kondisi_tak_dikenal gagal_H: {'auroc': 0.067, 'ci': [0.042, 0.091], 'fpr95': 1.0}
+[2026-12-15 04:05:18] E3 tanpa persepsi kontak_H: {'auroc': 0.867, 'ci': [0.856, 0.879], 'fpr95': 0.526}
+[2026-12-15 04:05:20] E3 tanpa persepsi gagal_H: {'auroc': 0.961, 'ci': [0.905, 0.993], 'fpr95': 0.075}
+[2026-12-15 04:05:21] E3 tanpa keputusan kontak_H: {'auroc': 0.739, 'ci': [0.665, 0.784], 'fpr95': 0.978}
+[2026-12-15 04:05:22] E3 tanpa keputusan gagal_H: {'auroc': 0.947, 'ci': [0.924, 0.965], 'fpr95': 0.29}
+[2026-12-15 04:05:54] E1_tata_letak_baru kontak_H: {'auroc': 0.882, 'ci': [0.873, 0.89], 'fpr95': 0.492}
+[2026-12-15 04:05:58] E1_tata_letak_baru gagal_H: {'auroc': 0.983, 'ci': [0.977, 0.989], 'fpr95': 0.09}
+[2026-12-15 04:06:01] E2_kondisi_tak_dikenal kontak_H: {'auroc': 0.813, 'ci': [0.801, 0.827], 'fpr95': 0.742}
+[2026-12-15 04:06:05] E2_kondisi_tak_dikenal gagal_H: {'auroc': 0.11, 'ci': [0.085, 0.136], 'fpr95': 0.996}
+[2026-12-15 04:06:10] E3 tanpa persepsi kontak_H: {'auroc': 0.867, 'ci': [0.855, 0.877], 'fpr95': 0.534}
+[2026-12-15 04:06:12] E3 tanpa persepsi gagal_H: {'auroc': 0.966, 'ci': [0.918, 0.994], 'fpr95': 0.059}
+[2026-12-15 04:06:13] E3 tanpa keputusan kontak_H: {'auroc': 0.739, 'ci': [0.665, 0.785], 'fpr95': 0.978}
+[2026-12-15 04:06:15] E3 tanpa keputusan gagal_H: {'auroc': 0.613, 'ci': [0.558, 0.669], 'fpr95': 0.993}
+[2026-12-15 04:13:02] aturan selesai (21 s)
+[2026-12-15 04:13:16] E1 tata letak baru kontak_H: linear + ablasi selesai (34 s)
+[2026-12-15 04:13:29] E1 tata letak baru gagal_H: linear + ablasi selesai (47 s)
+[2026-12-15 04:13:34] E3 kelompok keputusan tidak dilatih kontak_H: linear + ablasi selesai (52 s)
+[2026-12-15 04:13:39] E3 kelompok keputusan tidak dilatih gagal_H: linear + ablasi selesai (57 s)
+[2026-12-15 04:13:41] analisis SELESAI (59 s)
+[2026-12-15 04:14:09] aturan selesai (17 s)
+[2026-12-15 04:14:18] E1 tata letak baru kontak_H: linear + ablasi selesai (26 s)
+[2026-12-15 04:14:29] E1 tata letak baru gagal_H: linear + ablasi selesai (37 s)
+[2026-12-15 04:14:34] E3 kelompok keputusan tidak dilatih kontak_H: linear + ablasi selesai (42 s)
+[2026-12-15 04:14:38] E3 kelompok keputusan tidak dilatih gagal_H: linear + ablasi selesai (47 s)
+[2026-12-15 04:14:41] analisis SELESAI (49 s)
+[2026-12-15 04:15:00] E1_tata_letak_baru kontak_H: {'auroc': 0.882, 'ci': [0.874, 0.89], 'fpr95': 0.492}
+[2026-12-15 04:15:02] E1_tata_letak_baru gagal_H: {'auroc': 0.983, 'ci': [0.976, 0.989], 'fpr95': 0.09}
+[2026-12-15 04:15:04] E2_kondisi_tak_dikenal kontak_H: {'auroc': 0.813, 'ci': [0.799, 0.826], 'fpr95': 0.742}
+[2026-12-15 04:15:05] E2_kondisi_tak_dikenal gagal_H: {'auroc': 0.11, 'ci': [0.084, 0.135], 'fpr95': 0.996}
+[2026-12-15 04:15:09] E3 tanpa persepsi kontak_H: {'auroc': 0.867, 'ci': [0.855, 0.878], 'fpr95': 0.534}
+[2026-12-15 04:15:10] E3 tanpa persepsi gagal_H: {'auroc': 0.966, 'ci': [0.901, 0.994], 'fpr95': 0.059}
+[2026-12-15 04:15:11] E3 tanpa keputusan kontak_H: {'auroc': 0.739, 'ci': [0.659, 0.785], 'fpr95': 0.978}
+[2026-12-15 04:15:12] E3 tanpa keputusan gagal_H: {'auroc': 0.613, 'ci': [0.561, 0.674], 'fpr95': 0.993}

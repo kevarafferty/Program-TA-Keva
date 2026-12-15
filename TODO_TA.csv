@@ -1,9 +1,9 @@
 id,fase,tugas,mulai,selesai,durasi_hari,bergantung,milestone,critical_path,selesai_jika,status,catatan_status
 1,0 Beres-beres,Commit hasil lab 10 Nov ke git,10-11-26,10-11-26,1,,tidak,tidak,git log menampilkan commit baru,selesai,commit c5814c8
 2,0 Beres-beres,Pindahkan asset_lab dan run_malam_lab dari SSD ke 08_kunjungan_lab,10-11-26,10-11-26,1,,tidak,tidak,Kedua folder ada di laptop,selesai,asset_lab/ ada di folder
-3,0 Beres-beres,"Kirim pesan ke Dika (video tertimpa, lubang med_samping, label severity GT) dan Retta",11-11-26,11-11-26,1,,tidak,tidak,Pesan terkirim,belum tercatat,tidak ada catatan pengiriman di LOG; pertanyaan preset hujan ke Dika masih terbuka
+3,0 Beres-beres,"Kirim pesan ke Dika (video tertimpa, lubang med_samping, label severity GT) dan Retta",11-11-26,11-11-26,1,,tidak,tidak,Pesan terkirim,ditutup,ditutup 15 Des oleh Keva: tidak relevan lagi
 4,0 Dosbing,Tulis dokumen 1 halaman: 5 keputusan untuk dosbing,11-11-26,12-11-26,2,,tidak,tidak,Dokumen jadi dan permintaan jadwal terkirim,selesai,"Bimbingan_5_Butir_TA_Keva.pptx, 13 Nov"
-5,0 Dosbing,Bimbingan dosbing: 5 keputusan + jadwal Gate 1 baru,13-11-26,13-11-26,1,4,ya,tidak,Kelima keputusan tercatat di LOG_KERJA,selesai,bimbingan 13 Nov; keputusan belum ditulis di LOG_KERJA
+5,0 Dosbing,Bimbingan dosbing: 5 keputusan + jadwal Gate 1 baru,13-11-26,13-11-26,1,4,ya,tidak,Kelima keputusan tercatat di LOG_KERJA,selesai,bimbingan 13 Nov; keputusan dirangkum di LOG_KERJA 14 Des (Bimbingan 2)
 6,0 Dosbing,Revisi proposal sesuai 25 butir PERBEDAAN_PROPOSAL,14-11-26,17-11-26,4,5,tidak,tidak,Proposal revisi dikirim ke dosbing,selesai,1_Rev_Proposal_TA (17 Nov) di folder Proposal Tugas Akhir
 7,1A CARLA laptop,Kosongkan disk laptop minimal 170 GB,11-11-26,11-11-26,1,,tidak,ya,This PC menunjukkan sisa >=170 GB,selesai,
 8,1A CARLA laptop,"Pasang prasyarat build (VS2019, CMake, Git, Python, Make)",11-11-26,12-11-26,2,7,tidak,ya,x64 Native Tools Command Prompt for VS 2019 bisa dibuka,selesai,
@@ -21,17 +21,17 @@ id,fase,tugas,mulai,selesai,durasi_hari,bergantung,milestone,critical_path,seles
 20,1C Gate 1,Ukur waktu per episode (5 episode) lalu putuskan laptop atau cloud,20-11-26,20-11-26,1,19,tidak,ya,Detik per episode tercatat,selesai,"137 s/episode, keputusan: laptop"
 21,1C Gate 1,Baseline pi_Dika 30 episode x cerah / hujan / malam,21-11-26,23-11-26,3,20,tidak,ya,90 episode selesai dan ter-log,selesai,Epic 19 Nov + HardRainNoon 21 Nov
 22,1C Gate 1,Analisis baseline: rata-rata + CI 95% vs Dika dan vs mobil lurus,24-11-26,24-11-26,1,21,tidak,ya,Tabel baseline + kesimpulan,selesai,HASIL_BASELINE.md
-23,1C Gate 1,MILESTONE: Gate 1,24-11-26,24-11-26,0,22,ya,ya,-,menunggu dosbing,memo Gate 1 ditulis 21 Nov; kriteria revisi diusulkan
+23,1C Gate 1,MILESTONE: Gate 1,24-11-26,24-11-26,0,22,ya,ya,-,selesai,disetujui Bimbingan 2 (10 Des): kriteria revisi diterima
 24,1D Lingkungan,Generator tata letak lubang prosedural (spawn API atau grid on/off),25-11-26,28-11-26,4,23,tidak,ya,Tata letak acak muncul dari seed,selesai,generator + uji CARLA lulus 21 Nov; toggle diperbaiki 22 Nov
-25,1D Lingkungan,Runner skenario off-nominal + transisi di tengah episode + logger fitur/logit/Q,29-11-26,02-12-26,4,24,tidak,ya,Semua kondisi bisa dibangkitkan dari seed,berjalan,runner + logger jalan; matriks diulang setelah perbaikan toggle (22 Nov)
-26,1D Lingkungan,"Latih ulang DQN ensemble K=5 x 3 seed (350.000 langkah/seed, ±5-7 jam/seed = semalaman)",01-12-26,06-12-26,6,24,tidak,ya,Kinerja ID >= pi_Dika,menunggu keputusan,"2 konfigurasi gagal (beta 30 meliuk roda 47,5; beta 3+DDQN lurus, kepala runtuh, eval 0,348 < mobil lurus 0,427); pi_Dika ID0 hanya +2 poin di atas mobil lurus; arah dibahas dengan dosbing"
-27,1D Lingkungan,MILESTONE: Gate 2,06-12-26,06-12-26,0,26,ya,ya,-,belum,
-28,2 Monitor,"Kumpulkan data monitor ID dan OOD (semalaman, minggu UAS)",07-12-26,13-12-26,7,25;27,tidak,ya,Jumlah data sesuai S1,belum,
-29,2 Monitor,"Monitor persepsi: JointEnergy + Mahalanobis + pembanding MSP dan kecerahan, label per lintasan lubang",14-12-26,19-12-26,6,28,tidak,ya,Tabel AUROC/FPR95 vs pembanding,belum,
-30,2 Monitor,Monitor keputusan: energi-Q + ketidaksepakatan ensemble + kepala risiko,14-12-26,21-12-26,8,28,tidak,ya,Skor U_D + AUROC,belum,
+25,1D Lingkungan,Runner skenario off-nominal + transisi di tengah episode + logger fitur/logit/Q,29-11-26,02-12-26,4,24,tidak,ya,Semua kondisi bisa dibangkitkan dari seed,selesai,runner + logger dipakai untuk matriks #28 (selesai 27 Nov)
+26,1D Lingkungan,"Latih ulang DQN ensemble K=5 x 3 seed (350.000 langkah/seed, ±5-7 jam/seed = semalaman)",01-12-26,06-12-26,6,24,tidak,ya,Kinerja ID >= pi_Dika,selesai,"ditutup 14 Des: opsi A gagal Gate 2 -> opsi B (tanpa ensemble), keputusan Keva"
+27,1D Lingkungan,MILESTONE: Gate 2,06-12-26,06-12-26,0,26,ya,ya,-,gagal,"14 Des: opsi A tidak lulus (fit 0,018; kalibrasi 0,002; AUROC OOD keputusan 0,551); hanya G2.2 lulus; lihat LOG"
+28,2 Monitor,"Kumpulkan data monitor ID dan OOD (semalaman, minggu UAS)",07-12-26,13-12-26,7,25;27,tidak,ya,Jumlah data sesuai S1,selesai,"matriks 28 kondisi x 30 ep pi_Dika, 932 ep berlabel, 27 Nov (commit e48ec38)"
+29,2 Monitor,"Monitor persepsi: JointEnergy + Mahalanobis + pembanding MSP dan kecerahan, label per lintasan lubang",14-12-26,19-12-26,6,28,tidak,ya,Tabel AUROC/FPR95 vs pembanding,berjalan,hasil pertama 14 Des (14_monitor_persepsi/hasil): MSP >= JE; label melingkar untuk skor logit; pembanding kecerahan belum
+30,2 Monitor,Monitor keputusan: energi-Q + ketidaksepakatan ensemble + kepala risiko,14-12-26,21-12-26,8,28,tidak,ya,Skor U_D + AUROC,berjalan,"15 Des: kepala risiko + aturan + ablasi + ambang; usulan monitor utama = linear-fisik (0,78/0,88 di kondisi keputusan baru); Q tidak membantu"
 31,2 Monitor,Uji H1-H3 dan tulis kesimpulannya,22-12-26,24-12-26,3,29;30,tidak,ya,H1-H3 diterima atau ditolak dengan angka,belum,
 32,2 Monitor,Buffer akhir tahun,25-12-26,27-12-26,3,31,tidak,tidak,-,belum,
-33,2 Monitor,Tulis Bab II Dasar Teori,01-12-26,27-12-26,27,,tidak,tidak,Draf Bab II dikirim ke dosbing,belum,
+33,2 Monitor,Tulis Bab II Dasar Teori,01-12-26,27-12-26,27,,tidak,tidak,Draf Bab II dikirim ke dosbing,terlambat,"dijadwalkan mulai 1 Des, belum dimulai per 14 Des"
 34,3 Uji coba,Arbiter + kalibrasi ambang + histeresis + MRM,28-12-26,03-01-27,7,31,tidak,ya,Closed-loop stabil tanpa osilasi mode,belum,
 35,3 Uji coba,Eksperimen closed-loop inti: A1 A2 A3 C1 C2 x 5 konfigurasi,04-01-27,17-01-27,14,34,tidak,ya,Matriks inti selesai,belum,
 36,3 Uji coba,Ablasi + kurva trade-off keselamatan-ketersediaan,18-01-27,24-01-27,7,35,tidak,ya,Kurva dan tabel ablasi,belum,
@@ -43,3 +43,4 @@ id,fase,tugas,mulai,selesai,durasi_hari,bergantung,milestone,critical_path,seles
 42,4 Menulis,Revisi pembimbing,11-02-27,21-02-27,11,40,tidak,ya,Laporan disetujui,belum,
 43,4 Menulis,Persiapan seminar/sidang + administrasi,22-02-27,28-02-27,7,42,tidak,ya,Slide jadi dan sidang terjadwal,belum,
 44,4 Menulis,MILESTONE: TA selesai,28-02-27,28-02-27,0,43,ya,ya,-,belum,
+45,1D Lingkungan,"Rekam video 1 episode per skenario untuk kondisi ID dan OD (permintaan dosbing, Bimbingan 2)",14-12-26,16-12-26,3,28,tidak,tidak,Video tiap kondisi ada di folder Video,belum,permintaan Pak Yul 10 Des

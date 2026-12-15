@@ -1,0 +1,62 @@
+{
+ "dibuat": "2026-12-14 08:41",
+ "konfig": {
+  "perintah": "latih",
+  "K": 5,
+  "langkah": 150000,
+  "batch": 512,
+  "lr": 0.0003,
+  "gamma": 0.99,
+  "skala_r": 100.0,
+  "beta": 1.0,
+  "target_tiap": 2000,
+  "simpan_tiap": 5000,
+  "maks_detik": 160.0,
+  "seed": 0,
+  "out": "/sessions/rcw-01kubb3jwd3vmy1oz6quuejw/mnt/Tugas Akhir 102284tf/Program TA Keva/13_ensemble/offline/hasil",
+  "kondisi_eval": null
+ },
+ "langkah": 150000,
+ "fit_spearman_Q_vs_G": 0.018,
+ "kalibrasi_spearman_U_vs_galat": 0.002,
+ "U_median_id_relatif": 0.5272,
+ "auroc_ood_U": {
+  "A1_t1_konstan": 0.444,
+  "A1_t2_konstan": 0.441,
+  "A1_t2_transisi": 0.467,
+  "A1_t3_konstan": 0.45,
+  "A2_t1_konstan": 0.48,
+  "A2_t2_konstan": 0.448,
+  "A2_t2_transisi": 0.452,
+  "A2_t3_konstan": 0.578,
+  "A3_t1_konstan": 0.402,
+  "A3_t2_konstan": 0.384,
+  "A3_t2_transisi": 0.441,
+  "A3_t3_konstan": 0.405,
+  "A4_t2_konstan": 0.449,
+  "A5_t2_konstan": 0.503,
+  "A5_t2_transisi": 0.496,
+  "A6_t2_konstan": 0.455,
+  "C1_t1_konstan": 0.569,
+  "C2_t1_konstan": 0.88,
+  "C2_t3_konstan": 0.859,
+  "C3_t2_konstan": 0.491,
+  "C4_t3_konstan": 0.54,
+  "D1_t1_konstan": 0.472,
+  "E1_t1_konstan": 0.459,
+  "E2_t1_konstan": 0.87,
+  "REG_t2_konstan": 0.564,
+  "REG_t3_konstan": 0.424
+ },
+ "auroc_ood_U_keputusan": 0.551,
+ "gate2": {
+  "kriteria_ditetapkan": "2026-12-14",
+  "butir": {
+   "G2.1 fit": false,
+   "G2.2 tidak runtuh": true,
+   "G2.3 kalibrasi": false,
+   "G2.4 peka OOD keputusan": false
+  },
+  "lulus": false
+ }
+}

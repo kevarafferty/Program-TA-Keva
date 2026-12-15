@@ -1,0 +1,97 @@
+[2026-12-14 07:31:31] mulai: 128436 transisi dari 45 episode LATIH, K=5
+[2026-12-14 07:33:07] langkah 5000/150000 | rugi TD per kepala 0.0632 0.0696 0.0927 0.0797 0.0461 | 3113 langkah/menit
+[2026-12-14 07:34:11] langkah 8355/150000 | rugi TD per kepala 0.0496 0.0509 0.0783 0.0590 0.0391 | 3128 langkah/menit
+[2026-12-14 07:34:11] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 07:34:29] lanjut dari checkpoint langkah 8355
+[2026-12-14 07:35:01] langkah 10000/150000 | rugi TD per kepala 0.0470 0.0449 0.0738 0.0528 0.0328 | 3021 langkah/menit
+[2026-12-14 07:36:48] langkah 15000/150000 | rugi TD per kepala 0.0299 0.0274 0.0433 0.0324 0.0222 | 2870 langkah/menit
+[2026-12-14 07:37:09] langkah 15906/150000 | rugi TD per kepala 0.0284 0.0266 0.0420 0.0313 0.0219 | 2824 langkah/menit
+[2026-12-14 07:37:09] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 07:37:26] lanjut dari checkpoint langkah 15906
+[2026-12-14 07:38:50] langkah 20000/150000 | rugi TD per kepala 0.0225 0.0227 0.0354 0.0255 0.0197 | 2911 langkah/menit
+[2026-12-14 07:40:06] langkah 24003/150000 | rugi TD per kepala 0.0205 0.0202 0.0289 0.0246 0.0195 | 3031 langkah/menit
+[2026-12-14 07:40:06] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 07:40:23] lanjut dari checkpoint langkah 24003
+[2026-12-14 07:40:42] langkah 25000/150000 | rugi TD per kepala 0.0193 0.0198 0.0266 0.0259 0.0212 | 3138 langkah/menit
+[2026-12-14 07:42:18] langkah 30000/150000 | rugi TD per kepala 0.0170 0.0175 0.0230 0.0230 0.0184 | 3140 langkah/menit
+[2026-12-14 07:43:03] langkah 32383/150000 | rugi TD per kepala 0.0164 0.0180 0.0236 0.0229 0.0198 | 3137 langkah/menit
+[2026-12-14 07:43:03] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 07:43:16] lanjut dari checkpoint langkah 32383
+[2026-12-14 07:44:16] langkah 35000/150000 | rugi TD per kepala 0.0148 0.0164 0.0205 0.0218 0.0176 | 2616 langkah/menit
+[2026-12-14 07:45:57] langkah 38993/150000 | rugi TD per kepala 0.0139 0.0165 0.0190 0.0211 0.0153 | 2473 langkah/menit
+[2026-12-14 07:45:57] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 07:46:15] lanjut dari checkpoint langkah 38993
+[2026-12-14 07:46:41] langkah 40000/150000 | rugi TD per kepala 0.0137 0.0159 0.0192 0.0210 0.0151 | 2343 langkah/menit
+[2026-12-14 07:48:39] langkah 45000/150000 | rugi TD per kepala 0.0122 0.0146 0.0163 0.0182 0.0127 | 2507 langkah/menit
+[2026-12-14 07:48:56] langkah 45531/150000 | rugi TD per kepala 0.0120 0.0144 0.0163 0.0179 0.0125 | 2444 langkah/menit
+[2026-12-14 07:48:56] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 07:49:10] lanjut dari checkpoint langkah 45531
+[2026-12-14 07:51:23] langkah 50000/150000 | rugi TD per kepala 0.0114 0.0135 0.0151 0.0151 0.0108 | 2024 langkah/menit
+[2026-12-14 07:51:50] langkah 50987/150000 | rugi TD per kepala 0.0110 0.0133 0.0150 0.0149 0.0101 | 2041 langkah/menit
+[2026-12-14 07:51:50] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 07:52:11] lanjut dari checkpoint langkah 50987
+[2026-12-14 07:54:08] langkah 55000/150000 | rugi TD per kepala 0.0105 0.0132 0.0136 0.0134 0.0091 | 2074 langkah/menit
+[2026-12-14 07:54:52] langkah 56533/150000 | rugi TD per kepala 0.0101 0.0130 0.0134 0.0133 0.0099 | 2074 langkah/menit
+[2026-12-14 07:54:52] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 07:55:05] lanjut dari checkpoint langkah 56533
+[2026-12-14 07:56:42] langkah 60000/150000 | rugi TD per kepala 0.0094 0.0119 0.0122 0.0114 0.0091 | 2151 langkah/menit
+[2026-12-14 07:57:46] langkah 62242/150000 | rugi TD per kepala 0.0092 0.0113 0.0126 0.0111 0.0087 | 2135 langkah/menit
+[2026-12-14 07:57:46] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 07:58:01] lanjut dari checkpoint langkah 62242
+[2026-12-14 07:59:10] langkah 65000/150000 | rugi TD per kepala 0.0089 0.0108 0.0112 0.0102 0.0078 | 2384 langkah/menit
+[2026-12-14 08:00:41] langkah 68944/150000 | rugi TD per kepala 0.0084 0.0103 0.0109 0.0092 0.0074 | 2506 langkah/menit
+[2026-12-14 08:00:41] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 08:00:53] lanjut dari checkpoint langkah 68944
+[2026-12-14 08:01:27] langkah 70000/150000 | rugi TD per kepala 0.0084 0.0100 0.0108 0.0091 0.0073 | 1878 langkah/menit
+[2026-12-14 08:03:34] langkah 73690/150000 | rugi TD per kepala 0.0081 0.0096 0.0100 0.0086 0.0064 | 1772 langkah/menit
+[2026-12-14 08:03:34] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 08:03:49] lanjut dari checkpoint langkah 73690
+[2026-12-14 08:04:23] langkah 75000/150000 | rugi TD per kepala 0.0080 0.0098 0.0098 0.0087 0.0064 | 2293 langkah/menit
+[2026-12-14 08:06:29] langkah 79783/150000 | rugi TD per kepala 0.0077 0.0086 0.0083 0.0081 0.0063 | 2280 langkah/menit
+[2026-12-14 08:06:29] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 08:06:42] lanjut dari checkpoint langkah 79783
+[2026-12-14 08:06:48] langkah 80000/150000 | rugi TD per kepala 0.0075 0.0090 0.0081 0.0081 0.0062 | 2200 langkah/menit
+[2026-12-14 08:09:01] langkah 85000/150000 | rugi TD per kepala 0.0078 0.0087 0.0074 0.0078 0.0057 | 2251 langkah/menit
+[2026-12-14 08:09:23] langkah 85770/150000 | rugi TD per kepala 0.0076 0.0081 0.0072 0.0076 0.0058 | 2240 langkah/menit
+[2026-12-14 08:09:23] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 08:09:38] lanjut dari checkpoint langkah 85770
+[2026-12-14 08:11:29] langkah 90000/150000 | rugi TD per kepala 0.0073 0.0075 0.0067 0.0072 0.0057 | 2299 langkah/menit
+[2026-12-14 08:12:19] langkah 91817/150000 | rugi TD per kepala 0.0073 0.0075 0.0061 0.0074 0.0053 | 2261 langkah/menit
+[2026-12-14 08:12:19] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 08:12:33] lanjut dari checkpoint langkah 91817
+[2026-12-14 08:13:58] langkah 95000/150000 | rugi TD per kepala 0.0075 0.0072 0.0060 0.0069 0.0053 | 2244 langkah/menit
+[2026-12-14 08:15:14] langkah 97733/150000 | rugi TD per kepala 0.0073 0.0070 0.0055 0.0068 0.0051 | 2213 langkah/menit
+[2026-12-14 08:15:14] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 08:15:28] lanjut dari checkpoint langkah 97733
+[2026-12-14 08:16:30] langkah 100000/150000 | rugi TD per kepala 0.0069 0.0066 0.0051 0.0065 0.0051 | 2219 langkah/menit
+[2026-12-14 08:18:09] langkah 103677/150000 | rugi TD per kepala 0.0069 0.0068 0.0047 0.0062 0.0047 | 2223 langkah/menit
+[2026-12-14 08:18:09] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 08:18:22] lanjut dari checkpoint langkah 103677
+[2026-12-14 08:19:01] langkah 105000/150000 | rugi TD per kepala 0.0069 0.0070 0.0048 0.0063 0.0049 | 2007 langkah/menit
+[2026-12-14 08:21:02] langkah 109479/150000 | rugi TD per kepala 0.0065 0.0067 0.0045 0.0060 0.0046 | 2171 langkah/menit
+[2026-12-14 08:21:02] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 08:21:18] lanjut dari checkpoint langkah 109479
+[2026-12-14 08:21:33] langkah 110000/150000 | rugi TD per kepala 0.0065 0.0065 0.0048 0.0060 0.0046 | 2188 langkah/menit
+[2026-12-14 08:23:47] langkah 115000/150000 | rugi TD per kepala 0.0062 0.0062 0.0043 0.0060 0.0044 | 2230 langkah/menit
+[2026-12-14 08:23:59] langkah 115596/150000 | rugi TD per kepala 0.0062 0.0060 0.0043 0.0059 0.0044 | 2291 langkah/menit
+[2026-12-14 08:23:59] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 08:24:12] lanjut dari checkpoint langkah 115596
+[2026-12-14 08:25:33] langkah 120000/150000 | rugi TD per kepala 0.0062 0.0061 0.0041 0.0058 0.0044 | 3288 langkah/menit
+[2026-12-14 08:26:58] langkah 124974/150000 | rugi TD per kepala 0.0057 0.0059 0.0042 0.0061 0.0043 | 3406 langkah/menit
+[2026-12-14 08:26:58] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 08:27:02] lanjut dari checkpoint langkah 124974
+[2026-12-14 08:27:03] langkah 125000/150000 | rugi TD per kepala 0.0063 0.0057 0.0048 0.0060 0.0039 | 1560 langkah/menit
+[2026-12-14 08:28:27] langkah 130000/150000 | rugi TD per kepala 0.0055 0.0056 0.0039 0.0056 0.0042 | 3540 langkah/menit
+[2026-12-14 08:29:48] langkah 134688/150000 | rugi TD per kepala 0.0053 0.0057 0.0037 0.0054 0.0043 | 3525 langkah/menit
+[2026-12-14 08:29:48] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 08:29:54] lanjut dari checkpoint langkah 134688
+[2026-12-14 08:30:01] langkah 135000/150000 | rugi TD per kepala 0.0053 0.0055 0.0037 0.0055 0.0042 | 2972 langkah/menit
+[2026-12-14 08:31:28] langkah 140000/150000 | rugi TD per kepala 0.0050 0.0055 0.0036 0.0053 0.0042 | 3403 langkah/menit
+[2026-12-14 08:32:40] langkah 144096/150000 | rugi TD per kepala 0.0047 0.0057 0.0035 0.0054 0.0041 | 3415 langkah/menit
+[2026-12-14 08:32:40] berhenti karena --maks_detik; jalankan lagi untuk melanjutkan
+[2026-12-14 08:32:44] lanjut dari checkpoint langkah 144096
+[2026-12-14 08:33:02] langkah 145000/150000 | rugi TD per kepala 0.0046 0.0056 0.0035 0.0053 0.0041 | 3077 langkah/menit
+[2026-12-14 08:34:43] langkah 150000/150000 | rugi TD per kepala 0.0044 0.0051 0.0036 0.0055 0.0039 | 2993 langkah/menit
+[2026-12-14 08:34:43] LATIH SELESAI
+[2026-12-14 08:36:08] skor U semua episode selesai (--hanya_skor); uji Gate 2 belum dijalankan
+[2026-12-14 08:41:08] Gate 2: TIDAK LULUS | {'G2.1 fit': False, 'G2.2 tidak runtuh': True, 'G2.3 kalibrasi': False, 'G2.4 peka OOD keputusan': False}

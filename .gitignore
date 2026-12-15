@@ -9,3 +9,9 @@ __pycache__/
 12_lingkungan/hasil_analisis/cache_baseline_*.json
 # [24 Nov] checkpoint pelatihan pi_ens (buffer ±10 MB, ditimpa tiap episode); bobot dan CSV tetap di-commit
 13_ensemble/latih/*/titik/
+# [15 Des] cache yang bisa dibuat ulang dari log #28 (python <skrip> ... melanjutkan otomatis)
+14_monitor_persepsi/hasil/cache/
+15_monitor_keputusan/hasil/cache/
+15_monitor_keputusan/hasil_risiko/fitur/
+13_ensemble/offline/hasil/U_*.npy
+12_lingkungan/log_video/

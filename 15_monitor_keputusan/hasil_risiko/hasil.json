@@ -1,0 +1,231 @@
+{
+ "dibuat": "2026-12-15 04:14",
+ "fitur": [
+  "s0",
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8",
+  "q0",
+  "q1",
+  "q2",
+  "q_margin",
+  "n_det",
+  "conf_top",
+  "y",
+  "yaw",
+  "v_kmh",
+  "steer",
+  "dy_dt",
+  "dyaw_dt",
+  "dy_05s",
+  "dyaw_05s"
+ ],
+ "n_ep_uji": 420,
+ "evaluasi": {
+  "risiko_E1_kontak_H": {
+   "n_latih": 398034,
+   "pos_latih": 0.0877,
+   "auroc_val": 0.869,
+   "epoch_terbaik": 6,
+   "gabungan": {
+    "auroc": 0.882,
+    "ci": [
+     0.874,
+     0.89
+    ],
+    "fpr95": 0.492
+   },
+   "per_kelompok": {
+    "keputusan": 0.888,
+    "nominal": 0.968,
+    "persepsi": 0.882,
+    "regresi": 0.866
+   }
+  },
+  "risiko_E1_gagal_H": {
+   "n_latih": 419554,
+   "pos_latih": 0.0023,
+   "auroc_val": 0.985,
+   "epoch_terbaik": 5,
+   "gabungan": {
+    "auroc": 0.983,
+    "ci": [
+     0.976,
+     0.989
+    ],
+    "fpr95": 0.09
+   },
+   "per_kelompok": {
+    "keputusan": 0.977,
+    "nominal": 0.987,
+    "persepsi": 0.987,
+    "regresi": 0.966
+   }
+  },
+  "risiko_E2_kontak_H": {
+   "n_latih": 33433,
+   "pos_latih": 0.0311,
+   "auroc_val": 0.983,
+   "epoch_terbaik": 6,
+   "gabungan": {
+    "auroc": 0.813,
+    "ci": [
+     0.799,
+     0.826
+    ],
+    "fpr95": 0.742
+   },
+   "per_kelompok": {
+    "keputusan": 0.741,
+    "nominal": 0.96,
+    "persepsi": 0.833,
+    "regresi": 0.766
+   }
+  },
+  "risiko_E2_gagal_H": {
+   "n_latih": 33975,
+   "pos_latih": 0.0001,
+   "auroc_val": 0.224,
+   "epoch_terbaik": 1,
+   "gabungan": {
+    "auroc": 0.11,
+    "ci": [
+     0.084,
+     0.135
+    ],
+    "fpr95": 0.996
+   },
+   "per_kelompok": {
+    "keputusan": 0.104,
+    "nominal": 0.187,
+    "persepsi": 0.11,
+    "regresi": 0.139
+   }
+  },
+  "risiko_E3_tanpa_persepsi_kontak_H": {
+   "n_latih": 133353,
+   "pos_latih": 0.0924,
+   "auroc_val": 0.881,
+   "epoch_terbaik": 6,
+   "gabungan": {
+    "auroc": 0.867,
+    "ci": [
+     0.855,
+     0.878
+    ],
+    "fpr95": 0.534
+   }
+  },
+  "risiko_E3_tanpa_persepsi_gagal_H": {
+   "n_latih": 141024,
+   "pos_latih": 0.0052,
+   "auroc_val": 0.962,
+   "epoch_terbaik": 6,
+   "gabungan": {
+    "auroc": 0.966,
+    "ci": [
+     0.901,
+     0.994
+    ],
+    "fpr95": 0.059
+   }
+  },
+  "risiko_E3_tanpa_keputusan_kontak_H": {
+   "n_latih": 327013,
+   "pos_latih": 0.0906,
+   "auroc_val": 0.87,
+   "epoch_terbaik": 6,
+   "gabungan": {
+    "auroc": 0.739,
+    "ci": [
+     0.659,
+     0.785
+    ],
+    "fpr95": 0.978
+   }
+  },
+  "risiko_E3_tanpa_keputusan_gagal_H": {
+   "n_latih": 345713,
+   "pos_latih": 0.0008,
+   "auroc_val": 0.994,
+   "epoch_terbaik": 3,
+   "gabungan": {
+    "auroc": 0.613,
+    "ci": [
+     0.561,
+     0.674
+    ],
+    "fpr95": 0.993
+   }
+  },
+  "pembanding_energi_q_kontak_H": {
+   "gabungan": {
+    "auroc": 0.68,
+    "ci": [
+     0.669,
+     0.69
+    ],
+    "fpr95": 0.815
+   },
+   "per_kelompok": {
+    "keputusan": 0.741,
+    "nominal": 0.773,
+    "persepsi": 0.675,
+    "regresi": 0.597
+   }
+  },
+  "pembanding_max_q_kontak_H": {
+   "gabungan": {
+    "auroc": 0.677,
+    "ci": [
+     0.666,
+     0.687
+    ],
+    "fpr95": 0.833
+   },
+   "per_kelompok": {
+    "keputusan": 0.74,
+    "nominal": 0.773,
+    "persepsi": 0.67,
+    "regresi": 0.601
+   }
+  },
+  "pembanding_energi_q_gagal_H": {
+   "gabungan": {
+    "auroc": 0.431,
+    "ci": [
+     0.412,
+     0.459
+    ],
+    "fpr95": 0.936
+   },
+   "per_kelompok": {
+    "keputusan": 0.41,
+    "nominal": 0.502,
+    "persepsi": 0.477,
+    "regresi": 0.661
+   }
+  },
+  "pembanding_max_q_gagal_H": {
+   "gabungan": {
+    "auroc": 0.424,
+    "ci": [
+     0.403,
+     0.454
+    ],
+    "fpr95": 0.937
+   },
+   "per_kelompok": {
+    "keputusan": 0.396,
+    "nominal": 0.512,
+    "persepsi": 0.483,
+    "regresi": 0.664
+   }
+  }
+ }
+}

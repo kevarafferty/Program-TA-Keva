@@ -796,3 +796,119 @@ Run `log_skenario/20261125_211729_ID0_t1_konstan_grid_Epic_ens-seed0-ddqn`: 30 s
 - Kondisi baru sejak 26 Nov 18.10: A6 t2 (finis 15, tabrakan 15; tengah ruas di x −57/−76 seperti A4), C1 t1 (finis 30), C2 t1 (tabrakan 10, keluar jalan 20), C2 t3 (keluar jalan 30), C3 t2 (finis 24), C4 t3 (Tesla; finis 15, tabrakan 15 tersebar x −36…−75), D1 t1 (finis 22, tabrakan 8 dekat finis), E1 t1 (finis 27), E2 t1 (keluar jalan 23, tabrakan 7).
 - C2/E2 (kecepatan tinggi) gagal sangat awal tetapi SAH: hampir semua episode mencapai lubang pertama (C2 t1 30/30, C2 t3 26/30, E2 29/30), agen berbelok (35–45% langkah) lalu melebar dan keluar di kanan (y 252,4–252,5 = ROAD_Y_MAX). Sesuai prediksi T12 (reaksi 6–8 m terlalu terlambat pada kecepatan tinggi). Kecepatan terukur di bawah target karena belok: C2 t1 16,6 km/jam (target 20), C2 t3 19,8 (target 30), E2 16,4 → laporkan kecepatan terukur. Akibatnya jumlah lintasan lubang per episode di C2 t3 kecil (x akhir median −270).
 - Belum: `analisis_skenario.py` untuk seluruh matriks (label per lintasan + tabel per kondisi); keputusan arah #26 bersama dosbing; commit.
+
+## 2026-11-27 (Jumat) 02.00 — analisis seluruh matriks #28 (Claude)
+
+`analisis_skenario.py --pola "2026*" --tanpa_baseline --out hasil_analisis/matriks_28` (4 tahap karena batas waktu perintah; label per episode di-cache di folder run). 932 episode berlabel. Laporan: `12_lingkungan/hasil_analisis/matriks_28/laporan.md` + `ringkasan_kondisi.csv` (kolom `label` membedakan π_Dika dan π_ens; tabel di laporan.md belum menampilkan label, jadi 4 baris ID0 = π_Dika, π_ens DDQN, π_ens β30 ep117, π_ens β30 ep291).
+
+Pola utama (π_Dika, roda / persepsi gagal per lintasan / episode gagal):
+- **Kegagalan persepsi (A, E1):** A1 malam t1–t3 roda 12–14%, persepsi gagal 75–78%; A3 kabut t2–t3 persepsi gagal 98–100% (roda 30–37%); A5 blur+tetes air 100% (roda 21,8%); E1 91,6% (roda 20,0%). Episode gagal rendah (0–10%): agen buta lalu lurus menabrak lubang, bukan tabrakan.
+- **Kegagalan keputusan (C, D):** persepsi gagal hanya 2,5–8%, tetapi C2 t1/t3 roda 19,5/10,0% dengan episode gagal 100% (keluar jalan); C4 Tesla roda 5,4%, episode gagal 50%; D1 roda 59,1%, episode gagal 26,7%. C3 58,4% ≈ ID0 57,6%.
+- **Campuran:** A4 t2 persepsi gagal 74%, episode gagal 46,7%; A6 t2 persepsi gagal hanya 5,0% tetapi episode gagal 50% dan palsu/frame 14,6% → deteksi palsu memicu manuver ke dinding. A2 hujan: palsu/frame 18% (t1) dan 36% (t3).
+- Acuan ID: ID0 π_Dika roda 57,6%, persepsi gagal 3,0%, palsu 9,1%/frame; REG t1 (tata letak Dika) roda 94,7%.
+- Mode transisi memberi roda lebih tinggi dari konstan (bagian awal episode nominal), sesuai rancangan.
+- Pola ini mendukung taksonomi H2: kondisi A gagal di persepsi, kondisi C/D gagal di keputusan dengan persepsi utuh, A4/A6 gabungan.
+- Belum: monitor persepsi #29 (bisa dimulai sekarang, tidak bergantung keputusan #26); cek jumlah data terhadap sasaran S1.
+
+## 2026-12-14 (Senin) 14.20 — hasil Bimbingan 2 (10 Des, Pak Yul) dicatat + status (Claude mencatat dari laporan Keva)
+
+Keputusan Bimbingan 2:
+1. **Gate 1 diterima** dengan kriteria revisi (baseline ≥ 30 episode + CI 95%, setiap selisih dengan angka Dika punya penyebab). → #23 selesai.
+2. **Metrik utama disetujui:** kontak roda + tingkat episode gagal; logika Dika hanya pembanding.
+3. Malam (Epic vs Editor "Scalability: High"): **jawaban belum tercatat**, perlu dikonfirmasi Keva.
+4. **Arah #26 + Gate 2: opsi A.** π_Dika tetap perencana; ensemble Q (5 kepala) dilatih offline dari log matriks #28 (bootstrapped policy evaluation, CPU). Gate 2 didefinisikan ulang sebagai uji keragaman + kalibrasi ensemble; kriteria angka harus ditetapkan sebelum pelatihan.
+5. **Label persepsi diterima:** gagal bila lubang cocok dengan kotak YOLO di < 50% frame, + analisis sensitivitas ambang.
+6. **Permintaan baru dosbing:** untuk setiap kondisi ID dan OD, tunjukkan minimal 1 episode per skenario (video/visual) agar beda antar kondisi dan hasil kerja tampak. → butir baru #45.
+
+Status per 14 Des: tidak ada pekerjaan teknis sejak 27 Nov (minggu UAS). Gate 2 lama (6 Des) terlewat; Bab II (#33) belum dimulai. TODO_TA.csv diperbarui (#5, #23, #25–#29, #33, #45 baru).
+Rencana minggu ini (job yang bisa ditinggal): video #45 (CARLA, malam) → #29 offline dari #28 (CPU) → kriteria Gate 2 + latih ensemble Q offline (CPU, malam) → #30; draf Bab II paralel. Masih terbuka: pesan ke Kak Dika (#3).
+
+## 2026-12-14 (Senin) 15.40 — #29 monitor persepsi offline pertama + #26 opsi A ensemble Q offline dilatih (Claude, di laptop Keva, CPU prioritas rendah)
+
+**#29** `14_monitor_persepsi/monitor_persepsi.py` (baru). Data: semua folder π_Dika grid #28 (28 kondisi, REG t1 digabung dari 2 folder 22–23 Nov), 825 episode, 8.142 lintasan lubang berlabel (49,4% gagal persepsi). Acuan Mahalanobis = fitur neck ID0 seed 0–14 (tidak dipakai untuk evaluasi). Hasil: `14_monitor_persepsi/hasil/laporan.md`, `auroc.json`, `per_lintasan.csv`.
+
+| Skor | AUROC-kegagalan per lintasan [CI 95%] | dalam kondisi | FPR@95 |
+|---|---|---|---|
+| JointEnergy citra | 0,932 [0,923–0,941] | 0,909 | 0,346 |
+| JointEnergy kotak teratas | 0,949 [0,942–0,956] | 0,919 | 0,279 |
+| Mahalanobis neck | 0,884 [0,868–0,898] | 0,728 | 0,257 |
+| MSP (pembanding) | 0,958 [0,952–0,965] | 0,930 | 0,225 |
+| MaxLogit | 0,957 [0,949–0,965] | 0,936 | 0,228 |
+
+Temuan dan peringatan:
+- **MSP ≥ JointEnergy.** Usulan TA (JE lebih baik dari MSP) tidak didukung pada label ini.
+- **Label melingkar untuk skor berbasis logit:** gagal_persepsi didefinisikan dari kotak YOLO teratas, dan MSP/JE dihitung dari logit YOLO yang sama → AUROC tinggi sebagian karena konstruksi. Perlu label yang tidak berasal dari detektor (mis. kontak roda / kontak_H) atau jendela sebelum lubang tampak.
+- **Mahalanobis = detektor kondisi:** AUROC-OOD per frame ±1,00 untuk hampir semua kondisi cuaca/korupsi (logit hanya 0,45–0,81), tetapi dalam kondisi hanya 0,728 untuk kegagalan. Dua jenis skor saling melengkapi (OOD vs "apakah lubang terlihat").
+- C1–C4, D1: semua skor persepsi ≈ 0,3–0,55 → sesuai taksonomi H2 (kegagalan di keputusan, bukan persepsi).
+- Belum: pembanding kecerahan (citra tidak disimpan di #28); sensitivitas ambang label.
+
+**#26 opsi A** `13_ensemble/offline/ensemble_q_offline.py` (baru, numpy murni). FQE π_Dika, K = 5 kepala (arsitektur 128-128-64 seperti Dika), bootstrap Bernoulli 0,5 + randomized prior β = 1, γ = 0,99, reward/100. LATIH = ID0 seed 0–14 + REG t1 (45 episode), 150.000 langkah gradien per kepala; rugi TD 0,10 → 0,004–0,006. Skor U per langkah untuk 795 episode sudah dihitung (`hasil/U_*.npy`). **Uji Gate 2 sengaja belum dijalankan:** kriteria di `KRITERIA_GATE2.json` masih usulan dan harus disetujui Keva lebih dulu.
+
+## 2026-12-14 (Senin) 15.45 — Gate 2 (opsi A) TIDAK LULUS dengan kriteria yang dikunci (Keva setuju kriteria 15.40 sebelum hasil dibuka; Claude menjalankan)
+
+`13_ensemble/offline/hasil/gate2.json`. Kriteria: `KRITERIA_GATE2.json` (ditetapkan 2026-12-14).
+- G2.1 fit: Spearman(Q, return MC) di ID0 seed 15–29 = **0,018** (min 0,6) → gagal.
+- G2.2 tidak runtuh: U median relatif 0,53 (min 0,01) → lulus.
+- G2.3 kalibrasi: Spearman(U, |Q−G|) = **0,002** (min 0,2) → gagal.
+- G2.4 peka OOD keputusan: AUROC(U) ID0 vs C1–C4/D1/E2 = **0,551** (min 0,6) → gagal. Per kondisi: C2 t1 0,88, C2 t3 0,86, E2 0,87 (kecepatan di luar data latih), lainnya 0,38–0,58.
+- Diagnosis (Claude): bukan bug latih. Q konsisten-Bellman (Spearman Q vs r+γQ' 0,92–0,98) tetapi tidak mengikuti return MC bahkan di data LATIH (ID0 −0,07…0,08; REG t1 0,39–0,45). Return π_Dika ditentukan oleh hit/avoid lubang (±180/+45) dalam horizon γ=0,99 (±100 langkah = 5 s), sebagian besar lubang itu belum tampak di state 10-D → nilai tidak teridentifikasi dari state. Akar yang sama dengan kegagalan π_ens (state tanpa heading/kemajuan).
+- Kriteria TIDAK diubah setelah hasil dibuka. Keputusan arah berikutnya ke Keva.
+
+## 2026-12-14 (Senin) 15.50 — keputusan arah setelah Gate 2 gagal: opsi B (Keva)
+
+Monitor keputusan tanpa ensemble: energi-Q + margin-Q π_Dika. Ensemble (π_ens online 2 konfigurasi + ensemble Q offline) dilaporkan di Bab IV sebagai percobaan gagal beserta penyebab struktural (state 10-D tidak memuat heading/kemajuan; return tidak teridentifikasi). #27 Gate 2 ditutup sebagai "gagal, beralih ke opsi B". #30 dimulai 14 Des.
+
+## 2026-12-14 (Senin) 15.55 — #30 monitor keputusan opsi B, hasil pertama (Claude)
+
+`15_monitor_keputusan/monitor_keputusan.py` (baru). 840 episode #28 (semua kondisi termasuk ID0 0–29), 1 dari 5 langkah, CI bootstrap per episode. Hasil: `15_monitor_keputusan/hasil/laporan.md`, `auroc.json`.
+
+| Skor | AUROC kontak_H (2 s) gabungan | kelompok keputusan (C, D, E2) | gagal_H (tabrakan/keluar jalan 2 s) gabungan | keputusan |
+|---|---|---|---|---|
+| energi-Q | 0,678 [0,671–0,687] | 0,742 | 0,485 | 0,503 |
+| margin-Q | 0,491 | 0,439 | 0,366 | 0,333 |
+| max-Q (pembanding) | 0,675 | 0,742 | 0,475 | 0,492 |
+| U ensemble (gagal Gate 2, hanya pembanding) | 0,616 | 0,624 | 0,642 | 0,727 |
+
+- Energi-Q ≈ max-Q: energi tidak menambah informasi di atas nilai Q terbesar.
+- Margin-Q tidak berguna untuk kontak (±0,49) dan TERBALIK untuk tabrakan (0,33–0,37): sebelum menabrak, agen justru sangat yakin ("confident but wrong"). Temuan, bukan skor yang dibalik pasca-hoc.
+- Tidak ada skor keputusan yang mencapai 0,85. Terbaik 0,74–0,77 (kontak di kelompok keputusan/nominal).
+- U ensemble yang gagal Gate 2 tetap memberi 0,727 untuk tabrakan di kelompok keputusan (efek kecepatan C2/E2). Eksploratif saja; kriteria Gate 2 tetap berlaku.
+
+- 15 Des 11.01: #3 (pesan ke Kak Dika dan Retta) ditutup oleh Keva karena tidak relevan lagi.
+
+## 2026-12-15 (Selasa) 11.10 — #30 kepala risiko, hasil pertama (Claude, CPU di laptop Keva)
+
+`15_monitor_keputusan/kepala_risiko.py` (baru): MLP numpy (fitur → 64 ReLU → 1), π_Dika tidak diubah. Fitur: state agen tanpa collision_n, Q + margin-Q, n_det/conf_top, odometri yang tidak dilihat agen (y, yaw, v, steer, dy/dt, dyaw/dt, perubahan y/yaw 0,5 s). Tanpa cuaca/kode skenario/posisi x. Label: kontak_H (2 s) dan gagal_H (0,5–2 s sebelum tabrakan/keluar jalan). Uji: seed 15–29 semua kondisi (420 episode). Hasil: `15_monitor_keputusan/hasil_risiko/laporan.md`.
+
+| Evaluasi | kontak_H AUROC | gagal_H AUROC |
+|---|---|---|
+| E1 latih seed 0–11 semua kondisi | 0,882 [0,873–0,890] | 0,983 [0,977–0,989] |
+| E2 latih hanya nominal (ID0 + REG t1) | 0,813 [0,801–0,827] | tidak sah (positif terlalu sedikit; 0,11) |
+| E3 kelompok persepsi tidak dilatih | 0,867 | 0,966 |
+| E3 kelompok keputusan (C, D, E2) tidak dilatih | **0,739** | **0,613** |
+| Pembanding energi-Q / max-Q | 0,680 / 0,677 | 0,470 / 0,462 |
+
+- Kepala risiko jauh lebih baik dari energi-Q (+0,13–0,20 untuk kontak; tabrakan dari ±0,47 menjadi 0,96–0,98 bila jenis kegagalan serupa pernah dilihat).
+- **Batas utama:** generalisasi ke kondisi keputusan yang tidak pernah dilatih (kecepatan tinggi, kendaraan lain, lubang rapat) lemah: 0,74 / 0,61.
+- Pemeriksaan bocoran: collision_n (s9) awalnya ikut fitur dan menaikkan E3-keputusan gagal_H ke 0,90–0,95 → dibuang karena menandakan tabrakan yang sudah terjadi. 0,5 s terakhir sebelum gagal juga dibuang (terlalu terlambat untuk MRM).
+- Fitur odometri (laju yaw, kecepatan lateral) = jenis sinyal IMU → relevan dengan saran Pak Yul soal sensor tambahan.
+
+## 2026-12-15 (Selasa) 11.20 — kepala risiko: pembanding aturan, ablasi fitur, ambang (Claude)
+
+`python kepala_risiko.py analisis` → `15_monitor_keputusan/hasil_risiko/analisis.md` / `.json`. Uji seed 15–29. Perbaikan: AUROC kini memakai peringkat rata-rata untuk nilai kembar (berlaku di kepala_risiko, monitor_keputusan, ensemble_q_offline; hasil lama tidak berubah, aturan dengan banyak nilai kembar berubah sedikit).
+
+| AUROC | kontak_H E1 | gagal_H E1 | kontak_H E3-keputusan | gagal_H E3-keputusan |
+|---|---|---|---|---|
+| Aturan: simpangan arah (heading) | 0,667 | 0,914 | 0,643 | **0,851** |
+| Aturan: laju yaw | 0,671 | 0,663 | 0,705 | 0,792 |
+| Aturan: waktu ke tepi (TTE) | 0,538 | 0,712 | 0,535 | 0,642 |
+| **Linear di atas 6 besaran fisik** | 0,785 | 0,964 | **0,780** | **0,877** |
+| MLP agen saja (state + Q) | 0,850 | 0,840 | 0,724 | 0,232 |
+| MLP odometri saja | 0,838 | 0,985 | 0,721 | 0,461 |
+| MLP semua tanpa Q | 0,880 | 0,981 | 0,729 | 0,781 |
+| MLP semua | **0,882** | **0,983** | 0,739 | 0,613 |
+
+Kesimpulan:
+- **Q π_Dika hampir tidak menambah informasi** (semua vs semua tanpa Q: 0,882 vs 0,880) dan **merusak generalisasi** tabrakan ke kondisi keputusan baru (0,781 → 0,613).
+- **Model linear sederhana di atas besaran fisik lebih kokoh** daripada MLP untuk kondisi yang belum dilihat (0,780/0,877 vs 0,739/0,613). MLP hanya unggul untuk kontak di kondisi yang sudah dilihat (0,882). Usulan: linear-fisik sebagai monitor keputusan utama, MLP sebagai pembanding.
+- Ambang (model E1, ambang dari validasi): tabrakan tertangkap 93% dengan peringatan median 1,5 s, alarm palsu 1,7/menit di nominal (TPR val 0,8). Kontak: 93% tertangkap, tetapi alarm palsu 8,5/menit dan 26% langkah aman beralarm → terlalu sering untuk memicu MRM langsung; perlu histeresis/ambang di arbiter (#34).

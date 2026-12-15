@@ -50,6 +50,8 @@ ap.add_argument("--maks_langkah", type=int, default=10000)
 ap.add_argument("--out", default=os.path.join(DIR, "log_skenario"))
 ap.add_argument("--tanpa_lanjut", action="store_true", help="jangan lewati seed yang sudah ada")
 ap.add_argument("--cek", action="store_true", help="hanya cetak spesifikasi + tata letak (tanpa CARLA)")
+ap.add_argument("--video", type=int, default=0, help="[#45] 1 = rekam video MP4 per episode (citra yang dilihat YOLO "
+                "+ kotak + HUD). Folder run diberi akhiran _video. Perilaku agen tidak berubah")
 A = ap.parse_args()
 
 sys.path.insert(0, DIR)
@@ -63,6 +65,8 @@ if A.ensemble:
 NAMA_KONFIG = "%s_t%d_%s_%s_%s" % (A.kode, A.tingkat, A.mode, A.backend, A.label)
 if A.tag_kebijakan:                     # kebijakan lain = folder lain, supaya lanjut-otomatis tidak tercampur
     NAMA_KONFIG += "_" + A.tag_kebijakan.replace("_", "-")
+if A.video:                             # [#45] run video tidak boleh tercampur dengan data monitor
+    NAMA_KONFIG += "_video"
 
 
 def seed_sudah():
@@ -160,6 +164,10 @@ def main():
         agent.load(A.model)
         agent.epsilon = 0.0
 
+    perekam = None
+    if A.video:                         # [#45]
+        from perekam_video import PerekamVideo
+        perekam = PerekamVideo(env)
     f_ring = open(os.path.join(run_dir, "ringkasan_episode.csv"), "w", newline="")
     w_ring = csv.writer(f_ring)
     w_ring.writerow(["episode", "seed", "kode", "tingkat", "mode", "backend", "n_lubang", "sidik_tata_letak",
@@ -188,6 +196,9 @@ def main():
             done, step, total, info, reward = False, 0, 0.0, {}, 0.0
             langkah_onset = None                # baris pertama yang frame-nya dirender dengan f_transisi > 0
             q_kepala = []
+            if perekam is not None:
+                perekam.buka(os.path.join(run_dir, "video_%s.mp4" % nama),
+                             "%s t%d %s | seed %d" % (A.kode, A.tingkat, A.mode, seed))
             while not done and step < A.maks_langkah:
                 pose = _pose(env)
                 f_tr = env._f_terpasang if env.transisi is not None else 1.0
@@ -206,8 +217,12 @@ def main():
                 total += reward
                 step += 1
                 log.catat(step, pose, action, q, vs, persepsi, f_tr, cuaca, reward, done, info)
+                if perekam is not None:
+                    perekam.tulis(step, action, q, pose, info, f_tr)
                 state, persepsi = next_state, env.rekam_persepsi
             detik = time.perf_counter() - t0
+            if perekam is not None:
+                perekam.tutup()
             akhir = AKHIR.get(round(float(reward), 1), "maks_langkah" if step >= A.maks_langkah else "lain")
             meta = dict(skenario=spesifikasi_ke_json(sp), siap=info_siap, geometri_kendaraan=geo, versi=versi,
                         spawn_offset=list(env.spawn_offset), langkah_onset=langkah_onset,
