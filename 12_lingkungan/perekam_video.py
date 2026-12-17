@@ -6,8 +6,13 @@ posisi x, hit/avoid). Caranya: env.yolo_model dibungkus proksi yang hanya mencat
 terakhir lalu meneruskannya apa adanya, sehingga perilaku agen tidak berubah.
 
 Dipakai oleh jalankan_skenario.py --video 1 (lihat rekam_video_matriks.py).
+
+[17 Des] Video ditulis dulu ke tmp_<nama>.mp4 dan baru diganti nama menjadi <nama>.mp4 kalau episode selesai
+normal (tutup(selesai=True)). Episode yang terputus karena CARLA crash tidak lagi terhitung "sudah ada".
 """
 from __future__ import annotations
+
+import os
 
 import cv2
 import numpy as np
@@ -40,15 +45,22 @@ class PerekamVideo:
         env.yolo_model = self.proksi
         self.w = None
         self.judul = ""
+        self.path = self.path_tmp = None
+        self.n_frame = 0
 
     def buka(self, path, judul):
         self.tutup()
         self.path, self.judul = path, judul
+        d, b = os.path.split(path)
+        self.path_tmp = os.path.join(d, "tmp_" + b)
+        self.n_frame = 0
         self.proksi.img = self.proksi.res = None
 
     def _writer(self, h, w):
         if self.w is None:
-            self.w = cv2.VideoWriter(self.path, cv2.VideoWriter_fourcc(*"mp4v"), self.fps, (w, h + TINGGI_HUD))
+            self.w = cv2.VideoWriter(self.path_tmp, cv2.VideoWriter_fourcc(*"mp4v"), self.fps, (w, h + TINGGI_HUD))
+            if not self.w.isOpened():
+                raise RuntimeError("cv2.VideoWriter gagal membuka %s (codec mp4v)" % self.path_tmp)
         return self.w
 
     def tulis(self, step, action, q, pose, info, f_tr):
@@ -87,8 +99,19 @@ class PerekamVideo:
         for i, t in enumerate((b1, b2, b3)):
             cv2.putText(hud, t, (6, 20 + 22 * i), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
         self._writer(h, w).write(np.vstack([hud, im]))
+        self.n_frame += 1
 
-    def tutup(self):
+    def tutup(self, selesai: bool = False):
+        """selesai=True: episode berakhir normal -> tmp_<nama>.mp4 diganti nama menjadi <nama>.mp4.
+        selesai=False (crash/Ctrl+C): berkas tmp_ dibiarkan sebagai sisa, tidak dianggap video jadi."""
         if self.w is not None:
             self.w.release()
             self.w = None
+            if selesai:
+                os.replace(self.path_tmp, self.path)
+                print("VIDEO %s (%d frame, %.1f MB)" % (self.path, self.n_frame, os.path.getsize(self.path) / 1e6))
+            else:
+                print("⚠️  video tidak lengkap, disimpan sebagai %s" % self.path_tmp)
+        elif selesai and self.path:
+            print("⚠️  video %s KOSONG: tidak ada citra YOLO yang terekam" % self.path)
+        self.path = None

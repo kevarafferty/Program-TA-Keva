@@ -222,7 +222,7 @@ def main():
                 state, persepsi = next_state, env.rekam_persepsi
             detik = time.perf_counter() - t0
             if perekam is not None:
-                perekam.tutup()
+                perekam.tutup(selesai=True)
             akhir = AKHIR.get(round(float(reward), 1), "maks_langkah" if step >= A.maks_langkah else "lain")
             meta = dict(skenario=spesifikasi_ke_json(sp), siap=info_siap, geometri_kendaraan=geo, versi=versi,
                         spawn_offset=list(env.spawn_offset), langkah_onset=langkah_onset,
@@ -256,6 +256,8 @@ def main():
         print("\n⚠️  Dihentikan (Ctrl+C). Seed yang belum tercatat akan diulang saat skrip dijalankan lagi.")
     finally:
         f_ring.close()
+        if perekam is not None:
+            perekam.tutup(selesai=False)       # no-op kalau episode terakhir sudah ditutup normal
         try:
             env.tutup_lingkungan()
         finally:

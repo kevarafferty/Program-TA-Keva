@@ -17,3 +17,5 @@ __pycache__/
 12_lingkungan/log_video/
 # [17 Des] label per lintasan dari analisis_skenario.py: bisa dibuat ulang seperti label_*.npz
 12_lingkungan/log_skenario/**/lintasan_*.csv
+# [17 Des] video #45 yang dikumpulkan (rekam_video_matriks.py --kumpulkan), besar dan bisa dibuat ulang
+Video/

@@ -912,3 +912,12 @@ Kesimpulan:
 - **Q π_Dika hampir tidak menambah informasi** (semua vs semua tanpa Q: 0,882 vs 0,880) dan **merusak generalisasi** tabrakan ke kondisi keputusan baru (0,781 → 0,613).
 - **Model linear sederhana di atas besaran fisik lebih kokoh** daripada MLP untuk kondisi yang belum dilihat (0,780/0,877 vs 0,739/0,613). MLP hanya unggul untuk kontak di kondisi yang sudah dilihat (0,882). Usulan: linear-fisik sebagai monitor keputusan utama, MLP sebagai pembanding.
 - Ambang (model E1, ambang dari validasi): tabrakan tertangkap 93% dengan peringatan median 1,5 s, alarm palsu 1,7/menit di nominal (TPR val 0,8). Kontak: 93% tertangkap, tetapi alarm palsu 8,5/menit dan 26% langkah aman beralarm → terlalu sering untuk memicu MRM langsung; perlu histeresis/ambang di arbiter (#34).
+
+## 2026-12-17 (Kamis) 16.30 — #45 perekam video diperiksa dan diperkuat sebelum dijalankan malam ini (Claude)
+
+Sudah: kode #45 belum pernah dijalankan, jadi diperiksa dulu dan diuji dengan env/YOLO tiruan (citra 640×640 BGR, kotak, HUD, 20 fps → video 640×710 waktu nyata).
+- Perbaikan bug: episode yang terputus (CARLA crash) dulu meninggalkan MP4 > 100 kB yang dianggap "ada", sehingga kondisi itu tidak direkam ulang. Sekarang video ditulis ke `tmp_video_*.mp4` dan baru diganti nama kalau episode selesai normal.
+- `rekam_video_matriks.py`: urutan prioritas (ID0, D1, REG, lalu satu tingkat tiap skenario OD, baru sisanya), batas 15 menit per episode, `--carla_exe` untuk buka/restart CARLA otomatis kalau crash, `--kumpulkan` (salin ke `Video/` + `daftar_video.csv` berisi akhir/hits/avoids; `--h264` opsional lewat imageio-ffmpeg). `Video/` diabaikan git.
+- Instruksi langkah demi langkah ada di Claude Doc "Instruksi rekam video episode ID & OD".
+
+Belum: menjalankan di CARLA (Keva, malam 17 Des). Video seed 0 mirip, tidak identik, dengan episode seed 0 di #28.
