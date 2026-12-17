@@ -1,0 +1,1978 @@
+{
+ "versi_label": "label_kegagalan v2 (22 Nov 2026, FRAKSI_MIN 0,5 / D_TERLAMBAT 8 m)",
+ "kondisi": [
+  {
+   "kode": "A1",
+   "tingkat": 1,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 28,
+    "tabrakan": 2
+   },
+   "roda_tak_tercapai_gagal": 13.515031265031265,
+   "roda_tak_tercapai_gagal_ci95": [
+    10.18140331890332,
+    16.978027296777295
+   ],
+   "roda_hanya_dilewati": 13.515031265031265,
+   "roda_hanya_dilewati_ci95": [
+    10.187938912938913,
+    16.840581409331406
+   ],
+   "dika": 33.17821067821068,
+   "dika_ci95": [
+    27.056265031265028,
+    39.48204064454064
+   ],
+   "episode_gagal": 6.666666666666667,
+   "episode_gagal_ci95": [
+    0.0,
+    16.666666666666668
+   ],
+   "gagal_persepsi_lintasan": 77.63095238095238,
+   "gagal_persepsi_lintasan_ci95": [
+    72.90310846560847,
+    82.25674603174603
+   ],
+   "terlambat_lintasan": 28.087301587301585,
+   "terlambat_lintasan_ci95": [
+    22.402555315055313,
+    33.687313612313616
+   ],
+   "gagal_persepsi_frame": 71.20649838582366,
+   "gagal_persepsi_frame_ci95": [
+    68.97609839054553,
+    73.39201957109101
+   ],
+   "palsu_top_frame": 1.9216955464047984,
+   "palsu_top_frame_ci95": [
+    1.6067987339718968,
+    2.251278425843546
+   ],
+   "langkah_kontak_H": 20.9455360859858,
+   "langkah_kontak_H_ci95": [
+    19.114044418101578,
+    22.849854649853377
+   ]
+  },
+  {
+   "kode": "A1",
+   "tingkat": 2,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 30
+   },
+   "roda_tak_tercapai_gagal": 13.079846079846078,
+   "roda_tak_tercapai_gagal_ci95": [
+    10.31367243867244,
+    16.01548821548821
+   ],
+   "roda_hanya_dilewati": 13.079846079846078,
+   "roda_hanya_dilewati_ci95": [
+    10.234208152958152,
+    16.04049122174122
+   ],
+   "dika": 33.27994227994228,
+   "dika_ci95": [
+    26.69810606060606,
+    39.95127765752765
+   ],
+   "episode_gagal": 0.0,
+   "episode_gagal_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_lintasan": 75.70839345839346,
+   "gagal_persepsi_lintasan_ci95": [
+    70.87258297258298,
+    80.24609187109186
+   ],
+   "terlambat_lintasan": 30.84896584896585,
+   "terlambat_lintasan_ci95": [
+    26.3575968013468,
+    34.98900012025012
+   ],
+   "gagal_persepsi_frame": 70.3906432485187,
+   "gagal_persepsi_frame_ci95": [
+    68.20629513256726,
+    72.38659514630513
+   ],
+   "palsu_top_frame": 2.0079095382064205,
+   "palsu_top_frame_ci95": [
+    1.7344657865099984,
+    2.2988431704283507
+   ],
+   "langkah_kontak_H": 20.808306246225648,
+   "langkah_kontak_H_ci95": [
+    19.077357802727636,
+    22.67950868681266
+   ]
+  },
+  {
+   "kode": "A1",
+   "tingkat": 2,
+   "mode": "transisi",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 29,
+    "tabrakan": 1
+   },
+   "roda_tak_tercapai_gagal": 43.21296296296296,
+   "roda_tak_tercapai_gagal_ci95": [
+    38.14045214045214,
+    48.511417748917744
+   ],
+   "roda_hanya_dilewati": 43.21296296296296,
+   "roda_hanya_dilewati_ci95": [
+    38.102543290043286,
+    48.45977633477633
+   ],
+   "dika": 61.90103415103416,
+   "dika_ci95": [
+    57.32895322270322,
+    66.61098184223184
+   ],
+   "episode_gagal": 3.3333333333333335,
+   "episode_gagal_ci95": [
+    0.0,
+    10.0
+   ],
+   "gagal_persepsi_lintasan": 37.17869167869167,
+   "gagal_persepsi_lintasan_ci95": [
+    32.99599867724868,
+    41.379536435786434
+   ],
+   "terlambat_lintasan": 10.362914862914861,
+   "terlambat_lintasan_ci95": [
+    7.2908850408850405,
+    13.693668831168827
+   ],
+   "gagal_persepsi_frame": 40.784064020698814,
+   "gagal_persepsi_frame_ci95": [
+    37.40804126819347,
+    43.8102428490265
+   ],
+   "palsu_top_frame": 5.040467773444581,
+   "palsu_top_frame_ci95": [
+    4.460046231857219,
+    5.619520596774339
+   ],
+   "langkah_kontak_H": 13.053747559296317,
+   "langkah_kontak_H_ci95": [
+    11.665362727065954,
+    14.40607291892516
+   ]
+  },
+  {
+   "kode": "A1",
+   "tingkat": 3,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 29,
+    "tabrakan": 1
+   },
+   "roda_tak_tercapai_gagal": 12.024050024050021,
+   "roda_tak_tercapai_gagal_ci95": [
+    9.4377886002886,
+    14.680312049062046
+   ],
+   "roda_hanya_dilewati": 12.024050024050021,
+   "roda_hanya_dilewati_ci95": [
+    9.407401394901395,
+    14.76152898027897
+   ],
+   "dika": 32.29268879268879,
+   "dika_ci95": [
+    25.875697450697455,
+    39.08069684944683
+   ],
+   "episode_gagal": 3.3333333333333335,
+   "episode_gagal_ci95": [
+    0.0,
+    10.0
+   ],
+   "gagal_persepsi_lintasan": 75.29196729196728,
+   "gagal_persepsi_lintasan_ci95": [
+    71.36107202982203,
+    79.01503126503127
+   ],
+   "terlambat_lintasan": 32.05002405002406,
+   "terlambat_lintasan_ci95": [
+    27.72400493025494,
+    36.53514309764311
+   ],
+   "gagal_persepsi_frame": 70.39342877239294,
+   "gagal_persepsi_frame_ci95": [
+    68.38627273435081,
+    72.18219634601428
+   ],
+   "palsu_top_frame": 1.969891216949547,
+   "palsu_top_frame_ci95": [
+    1.658766012883389,
+    2.2732138736144063
+   ],
+   "langkah_kontak_H": 21.216143386632623,
+   "langkah_kontak_H_ci95": [
+    19.368634112394595,
+    23.154113165048173
+   ]
+  },
+  {
+   "kode": "A2",
+   "tingkat": 1,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 29,
+    "tabrakan": 1
+   },
+   "roda_tak_tercapai_gagal": 48.604497354497354,
+   "roda_tak_tercapai_gagal_ci95": [
+    42.015019240019235,
+    54.88132515632516
+   ],
+   "roda_hanya_dilewati": 48.604497354497354,
+   "roda_hanya_dilewati_ci95": [
+    41.99237012987013,
+    55.16231060606059
+   ],
+   "dika": 76.67135642135644,
+   "dika_ci95": [
+    72.44275493025495,
+    80.83743686868688
+   ],
+   "episode_gagal": 3.3333333333333335,
+   "episode_gagal_ci95": [
+    0.0,
+    10.0
+   ],
+   "gagal_persepsi_lintasan": 17.853535353535353,
+   "gagal_persepsi_lintasan_ci95": [
+    13.242150673400673,
+    22.37461219336219
+   ],
+   "terlambat_lintasan": 0.37037037037037035,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    1.111111111111111
+   ],
+   "gagal_persepsi_frame": 38.42353261283793,
+   "gagal_persepsi_frame_ci95": [
+    36.6880531240763,
+    40.17997667208736
+   ],
+   "palsu_top_frame": 17.998652977729552,
+   "palsu_top_frame_ci95": [
+    16.873643734903418,
+    19.187141557037464
+   ],
+   "langkah_kontak_H": 10.759403280640925,
+   "langkah_kontak_H_ci95": [
+    9.210283411380217,
+    12.27939039519241
+   ]
+  },
+  {
+   "kode": "A2",
+   "tingkat": 2,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 27,
+    "tabrakan": 3
+   },
+   "roda_tak_tercapai_gagal": 30.418590668590664,
+   "roda_tak_tercapai_gagal_ci95": [
+    25.42626863876864,
+    35.48825156325156
+   ],
+   "roda_hanya_dilewati": 30.418590668590664,
+   "roda_hanya_dilewati_ci95": [
+    25.29626322751323,
+    35.48340848965848
+   ],
+   "dika": 64.98172198172198,
+   "dika_ci95": [
+    59.32120911495913,
+    70.7074464886965
+   ],
+   "episode_gagal": 10.0,
+   "episode_gagal_ci95": [
+    0.0,
+    23.333333333333332
+   ],
+   "gagal_persepsi_lintasan": 54.26046176046176,
+   "gagal_persepsi_lintasan_ci95": [
+    49.3999068061568,
+    59.4973995911496
+   ],
+   "terlambat_lintasan": 2.3505291005291005,
+   "terlambat_lintasan_ci95": [
+    0.7539682539682538,
+    4.108465608465608
+   ],
+   "gagal_persepsi_frame": 52.779193250299016,
+   "gagal_persepsi_frame_ci95": [
+    50.99523693864107,
+    54.43241029541921
+   ],
+   "palsu_top_frame": 9.291851284557003,
+   "palsu_top_frame_ci95": [
+    8.517792912635363,
+    10.13355592116479
+   ],
+   "langkah_kontak_H": 14.991239515777652,
+   "langkah_kontak_H_ci95": [
+    13.379227216067976,
+    16.65615920362379
+   ]
+  },
+  {
+   "kode": "A2",
+   "tingkat": 2,
+   "mode": "transisi",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 28,
+    "tabrakan": 2
+   },
+   "roda_tak_tercapai_gagal": 55.89694564694564,
+   "roda_tak_tercapai_gagal_ci95": [
+    50.736745430495425,
+    60.38195646945647
+   ],
+   "roda_hanya_dilewati": 55.89694564694564,
+   "roda_hanya_dilewati_ci95": [
+    50.857750120250124,
+    60.500757575757575
+   ],
+   "dika": 81.02573352573351,
+   "dika_ci95": [
+    76.33944504569507,
+    85.31433381433379
+   ],
+   "episode_gagal": 6.666666666666667,
+   "episode_gagal_ci95": [
+    0.0,
+    16.666666666666668
+   ],
+   "gagal_persepsi_lintasan": 18.46224146224146,
+   "gagal_persepsi_lintasan_ci95": [
+    13.542694805194804,
+    23.520628908128906
+   ],
+   "terlambat_lintasan": 1.226190476190476,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    2.6547619047619047
+   ],
+   "gagal_persepsi_frame": 30.266702148604,
+   "gagal_persepsi_frame_ci95": [
+    27.686581732851796,
+    32.917315083313454
+   ],
+   "palsu_top_frame": 8.362364178209168,
+   "palsu_top_frame_ci95": [
+    7.709620075999131,
+    8.992693555940146
+   ],
+   "langkah_kontak_H": 9.366141960805832,
+   "langkah_kontak_H_ci95": [
+    8.116919528535751,
+    10.7246039567087
+   ]
+  },
+  {
+   "kode": "A2",
+   "tingkat": 3,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 22,
+    "keluar_jalan": 2,
+    "tabrakan": 6
+   },
+   "roda_tak_tercapai_gagal": 43.48556998556999,
+   "roda_tak_tercapai_gagal_ci95": [
+    38.250243506493504,
+    48.528835978835986
+   ],
+   "roda_hanya_dilewati": 47.47282347282347,
+   "roda_hanya_dilewati_ci95": [
+    41.72141955266956,
+    53.782497594997594
+   ],
+   "dika": 70.1938431938432,
+   "dika_ci95": [
+    63.00953583453583,
+    76.4421176046176
+   ],
+   "episode_gagal": 26.666666666666668,
+   "episode_gagal_ci95": [
+    10.0,
+    43.333333333333336
+   ],
+   "gagal_persepsi_lintasan": 88.69300144300145,
+   "gagal_persepsi_lintasan_ci95": [
+    84.34694865319864,
+    92.57426948051948
+   ],
+   "terlambat_lintasan": 11.717291967291967,
+   "terlambat_lintasan_ci95": [
+    7.094708994708996,
+    16.870595839345835
+   ],
+   "gagal_persepsi_frame": 65.89754846642701,
+   "gagal_persepsi_frame_ci95": [
+    64.21339265036664,
+    67.67638178836417
+   ],
+   "palsu_top_frame": 36.28552827676946,
+   "palsu_top_frame_ci95": [
+    34.879649132234654,
+    37.88419348208202
+   ],
+   "langkah_kontak_H": 10.90960584737268,
+   "langkah_kontak_H_ci95": [
+    9.380495998820033,
+    12.447968826833604
+   ]
+  },
+  {
+   "kode": "A3",
+   "tingkat": 1,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 27,
+    "tabrakan": 3
+   },
+   "roda_tak_tercapai_gagal": 46.994708994708986,
+   "roda_tak_tercapai_gagal_ci95": [
+    41.17705026455026,
+    52.6203854016354
+   ],
+   "roda_hanya_dilewati": 46.994708994708986,
+   "roda_hanya_dilewati_ci95": [
+    41.19047318422319,
+    52.51464947089947
+   ],
+   "dika": 74.2941317941318,
+   "dika_ci95": [
+    69.3304834054834,
+    79.10921115921114
+   ],
+   "episode_gagal": 10.0,
+   "episode_gagal_ci95": [
+    0.0,
+    23.333333333333332
+   ],
+   "gagal_persepsi_lintasan": 43.550264550264544,
+   "gagal_persepsi_lintasan_ci95": [
+    38.06944444444444,
+    48.62009980759979
+   ],
+   "terlambat_lintasan": 0.8465608465608465,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    2.1693121693121693
+   ],
+   "gagal_persepsi_frame": 50.84605312317276,
+   "gagal_persepsi_frame_ci95": [
+    49.15512431526096,
+    52.45960157136677
+   ],
+   "palsu_top_frame": 4.11335759241598,
+   "palsu_top_frame_ci95": [
+    3.540202680422972,
+    4.712353467202829
+   ],
+   "langkah_kontak_H": 11.905848211638382,
+   "langkah_kontak_H_ci95": [
+    10.234333635594002,
+    13.6056628150482
+   ]
+  },
+  {
+   "kode": "A3",
+   "tingkat": 2,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 1,
+   "akhir": {
+    "finis": 30
+   },
+   "roda_tak_tercapai_gagal": 37.14478114478114,
+   "roda_tak_tercapai_gagal_ci95": [
+    32.756950456950456,
+    41.34011243386242
+   ],
+   "roda_hanya_dilewati": 37.14478114478114,
+   "roda_hanya_dilewati_ci95": [
+    32.97838804713805,
+    41.375487012987
+   ],
+   "dika": 74.02417027417027,
+   "dika_ci95": [
+    67.39195526695526,
+    79.6832251082251
+   ],
+   "episode_gagal": 0.0,
+   "episode_gagal_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_lintasan": 98.12962962962962,
+   "gagal_persepsi_lintasan_ci95": [
+    96.5,
+    99.58333333333333
+   ],
+   "terlambat_lintasan": 44.0976430976431,
+   "terlambat_lintasan_ci95": [
+    40.318449374699384,
+    47.95959595959596
+   ],
+   "gagal_persepsi_frame": 69.2127769870132,
+   "gagal_persepsi_frame_ci95": [
+    68.17163755679235,
+    70.26717835420854
+   ],
+   "palsu_top_frame": 5.886993082842313,
+   "palsu_top_frame_ci95": [
+    5.153971333934311,
+    6.652141534444902
+   ],
+   "langkah_kontak_H": 12.849812684881323,
+   "langkah_kontak_H_ci95": [
+    11.460399946980505,
+    14.31262221429404
+   ]
+  },
+  {
+   "kode": "A3",
+   "tingkat": 2,
+   "mode": "transisi",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 30
+   },
+   "roda_tak_tercapai_gagal": 48.94396344396343,
+   "roda_tak_tercapai_gagal_ci95": [
+    43.99243025493026,
+    53.90790644540644
+   ],
+   "roda_hanya_dilewati": 48.94396344396343,
+   "roda_hanya_dilewati_ci95": [
+    43.95763888888889,
+    53.93977573352574
+   ],
+   "dika": 76.18554593554592,
+   "dika_ci95": [
+    70.98068181818184,
+    81.24243626743628
+   ],
+   "episode_gagal": 0.0,
+   "episode_gagal_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_lintasan": 46.34920634920635,
+   "gagal_persepsi_lintasan_ci95": [
+    41.71942640692641,
+    50.77188852813852
+   ],
+   "terlambat_lintasan": 21.21464646464646,
+   "terlambat_lintasan_ci95": [
+    17.222303391053387,
+    25.40534511784511
+   ],
+   "gagal_persepsi_frame": 40.16669730626185,
+   "gagal_persepsi_frame_ci95": [
+    36.85710766521408,
+    43.26814565507664
+   ],
+   "palsu_top_frame": 7.19251286631065,
+   "palsu_top_frame_ci95": [
+    6.453083085956956,
+    7.9635412763998445
+   ],
+   "langkah_kontak_H": 10.932177092274909,
+   "langkah_kontak_H_ci95": [
+    9.470392898451376,
+    12.453232176386523
+   ]
+  },
+  {
+   "kode": "A3",
+   "tingkat": 3,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 30
+   },
+   "roda_tak_tercapai_gagal": 30.213564213564208,
+   "roda_tak_tercapai_gagal_ci95": [
+    25.73874158249158,
+    34.77816859066859
+   ],
+   "roda_hanya_dilewati": 30.213564213564208,
+   "roda_hanya_dilewati_ci95": [
+    25.98509199134199,
+    34.72825577200577
+   ],
+   "dika": 70.44468494468494,
+   "dika_ci95": [
+    63.65277777777778,
+    76.8308170995671
+   ],
+   "episode_gagal": 0.0,
+   "episode_gagal_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_lintasan": 100.0,
+   "gagal_persepsi_lintasan_ci95": [
+    100.0,
+    100.0
+   ],
+   "terlambat_lintasan": 75.24639249639249,
+   "terlambat_lintasan_ci95": [
+    70.88656806156806,
+    79.43089526214524
+   ],
+   "gagal_persepsi_frame": 78.37307194225917,
+   "gagal_persepsi_frame_ci95": [
+    77.37314261909442,
+    79.42228810905694
+   ],
+   "palsu_top_frame": 5.123029994031729,
+   "palsu_top_frame_ci95": [
+    4.518819614378849,
+    5.8022165189017745
+   ],
+   "langkah_kontak_H": 14.329328084416485,
+   "langkah_kontak_H_ci95": [
+    12.98364359312029,
+    15.712258456712698
+   ]
+  },
+  {
+   "kode": "A4",
+   "tingkat": 2,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 16,
+    "tabrakan": 14
+   },
+   "roda_tak_tercapai_gagal": 34.63468013468014,
+   "roda_tak_tercapai_gagal_ci95": [
+    29.957906445406444,
+    39.528264790764794
+   ],
+   "roda_hanya_dilewati": 35.902717652717655,
+   "roda_hanya_dilewati_ci95": [
+    31.12862253487253,
+    40.692000360750356
+   ],
+   "dika": 63.203944203944204,
+   "dika_ci95": [
+    56.68011964886964,
+    69.66295394420393
+   ],
+   "episode_gagal": 46.666666666666664,
+   "episode_gagal_ci95": [
+    30.0,
+    63.333333333333336
+   ],
+   "gagal_persepsi_lintasan": 74.0585618085618,
+   "gagal_persepsi_lintasan_ci95": [
+    69.83313191438192,
+    78.41223244348244
+   ],
+   "terlambat_lintasan": 45.1921596921597,
+   "terlambat_lintasan_ci95": [
+    40.01268037518038,
+    50.53080206830207
+   ],
+   "gagal_persepsi_frame": 62.23852615255895,
+   "gagal_persepsi_frame_ci95": [
+    59.8221327668656,
+    64.60103948853195
+   ],
+   "palsu_top_frame": 9.459623744212466,
+   "palsu_top_frame_ci95": [
+    8.135842546916821,
+    10.901816693260304
+   ],
+   "langkah_kontak_H": 14.834761309029467,
+   "langkah_kontak_H_ci95": [
+    13.14763734430739,
+    16.634077430355244
+   ]
+  },
+  {
+   "kode": "A5",
+   "tingkat": 2,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 29,
+    "tabrakan": 1
+   },
+   "roda_tak_tercapai_gagal": 21.804954304954308,
+   "roda_tak_tercapai_gagal_ci95": [
+    16.603168590668588,
+    26.936056998556992
+   ],
+   "roda_hanya_dilewati": 21.905964405964408,
+   "roda_hanya_dilewati_ci95": [
+    16.826833814333813,
+    27.08768338143338
+   ],
+   "dika": 35.752405002405006,
+   "dika_ci95": [
+    30.146061808561814,
+    41.24223785473786
+   ],
+   "episode_gagal": 3.3333333333333335,
+   "episode_gagal_ci95": [
+    0.0,
+    10.0
+   ],
+   "gagal_persepsi_lintasan": 100.0,
+   "gagal_persepsi_lintasan_ci95": [
+    100.0,
+    100.0
+   ],
+   "terlambat_lintasan": 88.28162578162578,
+   "terlambat_lintasan_ci95": [
+    82.56731000481,
+    93.51480579605578
+   ],
+   "gagal_persepsi_frame": 94.24084432172126,
+   "gagal_persepsi_frame_ci95": [
+    93.13533332369613,
+    95.25685997619951
+   ],
+   "palsu_top_frame": 33.52370359768194,
+   "palsu_top_frame_ci95": [
+    22.898899098896425,
+    45.259323126519476
+   ],
+   "langkah_kontak_H": 18.890864809090697,
+   "langkah_kontak_H_ci95": [
+    17.09535982295061,
+    20.59609375923089
+   ]
+  },
+  {
+   "kode": "A5",
+   "tingkat": 2,
+   "mode": "transisi",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 30
+   },
+   "roda_tak_tercapai_gagal": 45.11531986531987,
+   "roda_tak_tercapai_gagal_ci95": [
+    38.91050685425686,
+    51.51161916786918
+   ],
+   "roda_hanya_dilewati": 45.11531986531987,
+   "roda_hanya_dilewati_ci95": [
+    38.835744348244354,
+    51.32676467051467
+   ],
+   "dika": 60.88131313131314,
+   "dika_ci95": [
+    56.28729858104858,
+    65.57667748917748
+   ],
+   "episode_gagal": 0.0,
+   "episode_gagal_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_lintasan": 46.992063492063494,
+   "gagal_persepsi_lintasan_ci95": [
+    42.907224025974024,
+    51.115292809042806
+   ],
+   "terlambat_lintasan": 40.89935064935064,
+   "terlambat_lintasan_ci95": [
+    37.08446969696969,
+    44.755170755170745
+   ],
+   "gagal_persepsi_frame": 52.80310418772746,
+   "gagal_persepsi_frame_ci95": [
+    48.80254716440528,
+    56.69002614880999
+   ],
+   "palsu_top_frame": 21.97113131057092,
+   "palsu_top_frame_ci95": [
+    16.291284683422965,
+    28.111558403021792
+   ],
+   "langkah_kontak_H": 12.636397192567134,
+   "langkah_kontak_H_ci95": [
+    10.99305439397715,
+    14.271785082056775
+   ]
+  },
+  {
+   "kode": "A6",
+   "tingkat": 2,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 15,
+    "tabrakan": 15
+   },
+   "roda_tak_tercapai_gagal": 49.61519961519962,
+   "roda_tak_tercapai_gagal_ci95": [
+    44.3834656084656,
+    54.86648328523328
+   ],
+   "roda_hanya_dilewati": 51.86940836940838,
+   "roda_hanya_dilewati_ci95": [
+    46.928673641173646,
+    56.824518999519
+   ],
+   "dika": 71.81289081289081,
+   "dika_ci95": [
+    66.66066317941319,
+    77.08213083213082
+   ],
+   "episode_gagal": 50.0,
+   "episode_gagal_ci95": [
+    33.333333333333336,
+    66.66666666666667
+   ],
+   "gagal_persepsi_lintasan": 5.048340548340549,
+   "gagal_persepsi_lintasan_ci95": [
+    2.545454545454546,
+    7.987842712842711
+   ],
+   "terlambat_lintasan": 0.0,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_frame": 26.793760013702936,
+   "gagal_persepsi_frame_ci95": [
+    22.260695425380845,
+    31.422749753218373
+   ],
+   "palsu_top_frame": 14.615792260605785,
+   "palsu_top_frame_ci95": [
+    12.70137986406663,
+    16.6855601193624
+   ],
+   "langkah_kontak_H": 10.61243906812707,
+   "langkah_kontak_H_ci95": [
+    9.383345246827473,
+    11.885238105078015
+   ]
+  },
+  {
+   "kode": "C1",
+   "tingkat": 1,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 30
+   },
+   "roda_tak_tercapai_gagal": 91.22807017543862,
+   "roda_tak_tercapai_gagal_ci95": [
+    89.2982456140351,
+    92.8070175438597
+   ],
+   "roda_hanya_dilewati": 91.22807017543862,
+   "roda_hanya_dilewati_ci95": [
+    89.2982456140351,
+    92.98245614035089
+   ],
+   "dika": 97.71929824561406,
+   "dika_ci95": [
+    96.31578947368422,
+    98.94736842105264
+   ],
+   "episode_gagal": 0.0,
+   "episode_gagal_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_lintasan": 2.4561403508771926,
+   "gagal_persepsi_lintasan_ci95": [
+    1.2280701754385963,
+    3.859649122807016
+   ],
+   "terlambat_lintasan": 0.0,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_frame": 13.425226585506765,
+   "gagal_persepsi_frame_ci95": [
+    10.513228630302644,
+    16.312792367441244
+   ],
+   "palsu_top_frame": 27.8613881984578,
+   "palsu_top_frame_ci95": [
+    26.808681001445194,
+    28.953791719952513
+   ],
+   "langkah_kontak_H": 3.4483813006625312,
+   "langkah_kontak_H_ci95": [
+    2.7993545983604196,
+    4.257224970026281
+   ]
+  },
+  {
+   "kode": "C1",
+   "tingkat": 2,
+   "mode": "konstan",
+   "backend": "spawn",
+   "label": "Epic",
+   "episode": 1,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "tabrakan": 1
+   },
+   "roda_tak_tercapai_gagal": 40.90909090909091,
+   "roda_tak_tercapai_gagal_ci95": [
+    40.90909090909091,
+    40.90909090909091
+   ],
+   "roda_hanya_dilewati": 45.0,
+   "roda_hanya_dilewati_ci95": [
+    45.0,
+    45.0
+   ],
+   "dika": 45.45454545454545,
+   "dika_ci95": [
+    45.45454545454545,
+    45.45454545454545
+   ],
+   "episode_gagal": 100.0,
+   "episode_gagal_ci95": [
+    100.0,
+    100.0
+   ],
+   "gagal_persepsi_lintasan": 15.0,
+   "gagal_persepsi_lintasan_ci95": [
+    15.0,
+    15.0
+   ],
+   "terlambat_lintasan": 0.0,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_frame": 12.616566099835435,
+   "gagal_persepsi_frame_ci95": [
+    12.616566099835435,
+    12.616566099835435
+   ],
+   "palsu_top_frame": 24.971098265895954,
+   "palsu_top_frame_ci95": [
+    24.971098265895954,
+    24.971098265895954
+   ],
+   "langkah_kontak_H": 35.9375,
+   "langkah_kontak_H_ci95": [
+    35.9375,
+    35.9375
+   ]
+  },
+  {
+   "kode": "C2",
+   "tingkat": 1,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "keluar_jalan": 20,
+    "tabrakan": 10
+   },
+   "roda_tak_tercapai_gagal": 19.512626262626263,
+   "roda_tak_tercapai_gagal_ci95": [
+    14.733862433862432,
+    25.489396945646934
+   ],
+   "roda_hanya_dilewati": 45.67857142857143,
+   "roda_hanya_dilewati_ci95": [
+    39.194345238095245,
+    52.56388888888888
+   ],
+   "dika": 26.621091871091874,
+   "dika_ci95": [
+    20.89337121212121,
+    33.252158489658484
+   ],
+   "episode_gagal": 100.0,
+   "episode_gagal_ci95": [
+    100.0,
+    100.0
+   ],
+   "gagal_persepsi_lintasan": 7.194444444444444,
+   "gagal_persepsi_lintasan_ci95": [
+    3.1666666666666665,
+    11.583333333333332
+   ],
+   "terlambat_lintasan": 0.8333333333333334,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    2.5
+   ],
+   "gagal_persepsi_frame": 21.286491207337253,
+   "gagal_persepsi_frame_ci95": [
+    17.061898736728903,
+    25.59452230544487
+   ],
+   "palsu_top_frame": 7.956369234501297,
+   "palsu_top_frame_ci95": [
+    6.7612368000380245,
+    9.165265394697277
+   ],
+   "langkah_kontak_H": 22.33887619321263,
+   "langkah_kontak_H_ci95": [
+    19.07375904221283,
+    25.63840072578758
+   ]
+  },
+  {
+   "kode": "C2",
+   "tingkat": 3,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "keluar_jalan": 30
+   },
+   "roda_tak_tercapai_gagal": 10.029581529581527,
+   "roda_tak_tercapai_gagal_ci95": [
+    7.810088985088985,
+    12.393293049543045
+   ],
+   "roda_hanya_dilewati": 89.10256410256412,
+   "roda_hanya_dilewati_ci95": [
+    76.92307692307692,
+    98.71794871794873
+   ],
+   "dika": 10.505772005772004,
+   "dika_ci95": [
+    7.9525823713323724,
+    13.181526575276573
+   ],
+   "episode_gagal": 100.0,
+   "episode_gagal_ci95": [
+    100.0,
+    100.0
+   ],
+   "gagal_persepsi_lintasan": 0.0,
+   "gagal_persepsi_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "terlambat_lintasan": 0.0,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_frame": 18.242048595981537,
+   "gagal_persepsi_frame_ci95": [
+    12.754163540512305,
+    24.69478144152776
+   ],
+   "palsu_top_frame": 6.117768876613591,
+   "palsu_top_frame_ci95": [
+    4.78168236822576,
+    7.468239308559438
+   ],
+   "langkah_kontak_H": 2.901386725378515,
+   "langkah_kontak_H_ci95": [
+    0.5342624854819976,
+    5.851569271105615
+   ]
+  },
+  {
+   "kode": "C3",
+   "tingkat": 2,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 24,
+    "tabrakan": 6
+   },
+   "roda_tak_tercapai_gagal": 58.43241943241944,
+   "roda_tak_tercapai_gagal_ci95": [
+    52.491308922558936,
+    64.18040824915823
+   ],
+   "roda_hanya_dilewati": 58.43241943241944,
+   "roda_hanya_dilewati_ci95": [
+    52.30928330928332,
+    64.2221681096681
+   ],
+   "dika": 76.85113035113037,
+   "dika_ci95": [
+    71.57520141895142,
+    81.78767135642137
+   ],
+   "episode_gagal": 20.0,
+   "episode_gagal_ci95": [
+    6.666666666666667,
+    33.333333333333336
+   ],
+   "gagal_persepsi_lintasan": 2.9155844155844153,
+   "gagal_persepsi_lintasan_ci95": [
+    1.222222222222222,
+    4.965043290043285
+   ],
+   "terlambat_lintasan": 0.0,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_frame": 15.126485850959657,
+   "gagal_persepsi_frame_ci95": [
+    11.671475404153183,
+    18.55246394976248
+   ],
+   "palsu_top_frame": 9.589577694426195,
+   "palsu_top_frame_ci95": [
+    8.448163148889606,
+    10.772664086196109
+   ],
+   "langkah_kontak_H": 9.357106812665103,
+   "langkah_kontak_H_ci95": [
+    8.075244324073836,
+    10.537153905844503
+   ]
+  },
+  {
+   "kode": "C4",
+   "tingkat": 3,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 15,
+    "tabrakan": 15
+   },
+   "roda_tak_tercapai_gagal": 5.376022126022126,
+   "roda_tak_tercapai_gagal_ci95": [
+    2.8678180615680624,
+    7.856517556517555
+   ],
+   "roda_hanya_dilewati": 5.481842231842232,
+   "roda_hanya_dilewati_ci95": [
+    3.125745550745551,
+    7.952747715247715
+   ],
+   "dika": 55.00661375661375,
+   "dika_ci95": [
+    46.91742724867725,
+    62.95962000962001
+   ],
+   "episode_gagal": 50.0,
+   "episode_gagal_ci95": [
+    33.333333333333336,
+    66.66666666666667
+   ],
+   "gagal_persepsi_lintasan": 7.746753246753246,
+   "gagal_persepsi_lintasan_ci95": [
+    4.577200577200577,
+    11.102254689754679
+   ],
+   "terlambat_lintasan": 0.0,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_frame": 19.292114617512677,
+   "gagal_persepsi_frame_ci95": [
+    14.843117206332586,
+    23.969832820431126
+   ],
+   "palsu_top_frame": 12.524353022880122,
+   "palsu_top_frame_ci95": [
+    9.650875653111076,
+    15.494790936318791
+   ],
+   "langkah_kontak_H": 27.53272861096634,
+   "langkah_kontak_H_ci95": [
+    25.459992583899062,
+    29.651707681313674
+   ]
+  },
+  {
+   "kode": "D1",
+   "tingkat": 1,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 22,
+    "tabrakan": 8
+   },
+   "roda_tak_tercapai_gagal": 59.13936988936988,
+   "roda_tak_tercapai_gagal_ci95": [
+    51.33848003848004,
+    66.24440836940835
+   ],
+   "roda_hanya_dilewati": 59.13936988936988,
+   "roda_hanya_dilewati_ci95": [
+    51.33820045695046,
+    66.47319624819623
+   ],
+   "dika": 73.60004810004811,
+   "dika_ci95": [
+    66.2558712121212,
+    80.6886063011063
+   ],
+   "episode_gagal": 26.666666666666668,
+   "episode_gagal_ci95": [
+    10.0,
+    43.333333333333336
+   ],
+   "gagal_persepsi_lintasan": 3.5847763347763344,
+   "gagal_persepsi_lintasan_ci95": [
+    1.0315205627705628,
+    6.721302308802306
+   ],
+   "terlambat_lintasan": 0.0,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_frame": 16.61742503593042,
+   "gagal_persepsi_frame_ci95": [
+    12.845842469806248,
+    20.451174331054634
+   ],
+   "palsu_top_frame": 8.372253827571269,
+   "palsu_top_frame_ci95": [
+    7.205120286844613,
+    9.571543637930299
+   ],
+   "langkah_kontak_H": 8.370467412818853,
+   "langkah_kontak_H_ci95": [
+    7.021045974520272,
+    9.724588699468192
+   ]
+  },
+  {
+   "kode": "D1",
+   "tingkat": 2,
+   "mode": "konstan",
+   "backend": "spawn",
+   "label": "Epic",
+   "episode": 1,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 1
+   },
+   "roda_tak_tercapai_gagal": 14.285714285714286,
+   "roda_tak_tercapai_gagal_ci95": [
+    14.285714285714286,
+    14.285714285714286
+   ],
+   "roda_hanya_dilewati": 14.285714285714286,
+   "roda_hanya_dilewati_ci95": [
+    14.285714285714286,
+    14.285714285714286
+   ],
+   "dika": 28.571428571428573,
+   "dika_ci95": [
+    28.571428571428573,
+    28.571428571428573
+   ],
+   "episode_gagal": 0.0,
+   "episode_gagal_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_lintasan": 0.0,
+   "gagal_persepsi_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "terlambat_lintasan": 0.0,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_frame": 7.191316146540028,
+   "gagal_persepsi_frame_ci95": [
+    7.191316146540028,
+    7.191316146540028
+   ],
+   "palsu_top_frame": 8.83742911153119,
+   "palsu_top_frame_ci95": [
+    8.83742911153119,
+    8.83742911153119
+   ],
+   "langkah_kontak_H": 16.543988783736417,
+   "langkah_kontak_H_ci95": [
+    16.543988783736417,
+    16.543988783736417
+   ]
+  },
+  {
+   "kode": "E1",
+   "tingkat": 1,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 27,
+    "tabrakan": 3
+   },
+   "roda_tak_tercapai_gagal": 19.971019721019722,
+   "roda_tak_tercapai_gagal_ci95": [
+    15.355931337181335,
+    24.847056878306876
+   ],
+   "roda_hanya_dilewati": 19.971019721019722,
+   "roda_hanya_dilewati_ci95": [
+    15.195622895622895,
+    24.775727513227505
+   ],
+   "dika": 41.448653198653204,
+   "dika_ci95": [
+    34.74907106782106,
+    48.18551887926888
+   ],
+   "episode_gagal": 10.0,
+   "episode_gagal_ci95": [
+    0.0,
+    23.333333333333332
+   ],
+   "gagal_persepsi_lintasan": 91.62566137566138,
+   "gagal_persepsi_lintasan_ci95": [
+    88.07503306878307,
+    94.7276455026455
+   ],
+   "terlambat_lintasan": 27.314333814333814,
+   "terlambat_lintasan_ci95": [
+    22.468981481481478,
+    32.44181397306397
+   ],
+   "gagal_persepsi_frame": 75.95190623736102,
+   "gagal_persepsi_frame_ci95": [
+    74.34226795188401,
+    77.586766048938
+   ],
+   "palsu_top_frame": 8.255185871483743,
+   "palsu_top_frame_ci95": [
+    7.3929516793414445,
+    9.137630280192331
+   ],
+   "langkah_kontak_H": 19.0896855955948,
+   "langkah_kontak_H_ci95": [
+    17.31860357478385,
+    21.027884225133292
+   ]
+  },
+  {
+   "kode": "E2",
+   "tingkat": 1,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "keluar_jalan": 23,
+    "tabrakan": 7
+   },
+   "roda_tak_tercapai_gagal": 11.904160654160654,
+   "roda_tak_tercapai_gagal_ci95": [
+    8.874338624338625,
+    14.992950336700329
+   ],
+   "roda_hanya_dilewati": 33.111111111111114,
+   "roda_hanya_dilewati_ci95": [
+    25.277777777777782,
+    40.61111111111111
+   ],
+   "dika": 20.69408369408369,
+   "dika_ci95": [
+    16.91217833092833,
+    24.52598605098606
+   ],
+   "episode_gagal": 100.0,
+   "episode_gagal_ci95": [
+    100.0,
+    100.0
+   ],
+   "gagal_persepsi_lintasan": 67.02777777777777,
+   "gagal_persepsi_lintasan_ci95": [
+    60.72222222222222,
+    73.74999999999999
+   ],
+   "terlambat_lintasan": 7.361111111111111,
+   "terlambat_lintasan_ci95": [
+    2.6388888888888884,
+    12.777777777777777
+   ],
+   "gagal_persepsi_frame": 57.707563183818245,
+   "gagal_persepsi_frame_ci95": [
+    54.70487355269918,
+    60.59016952338265
+   ],
+   "palsu_top_frame": 5.6693123268523715,
+   "palsu_top_frame_ci95": [
+    4.095470304245661,
+    7.6728675680102025
+   ],
+   "langkah_kontak_H": 24.694133042326964,
+   "langkah_kontak_H_ci95": [
+    21.489495637680555,
+    28.203548265504736
+   ]
+  },
+  {
+   "kode": "ID0",
+   "tingkat": 1,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 24,
+    "tabrakan": 6
+   },
+   "roda_tak_tercapai_gagal": 57.59800384800385,
+   "roda_tak_tercapai_gagal_ci95": [
+    51.87541786916787,
+    62.866065416065425
+   ],
+   "roda_hanya_dilewati": 57.59800384800385,
+   "roda_hanya_dilewati_ci95": [
+    51.85902477152479,
+    62.837920875420856
+   ],
+   "dika": 74.64345839345839,
+   "dika_ci95": [
+    70.18104858104857,
+    78.89146524771525
+   ],
+   "episode_gagal": 20.0,
+   "episode_gagal_ci95": [
+    6.666666666666667,
+    36.666666666666664
+   ],
+   "gagal_persepsi_lintasan": 3.028138528138528,
+   "gagal_persepsi_lintasan_ci95": [
+    1.1919191919191918,
+    4.968975468975469
+   ],
+   "terlambat_lintasan": 0.0,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_frame": 15.43510643197619,
+   "gagal_persepsi_frame_ci95": [
+    11.994338002799509,
+    18.801044056461393
+   ],
+   "palsu_top_frame": 9.142693486694183,
+   "palsu_top_frame_ci95": [
+    8.119401711464608,
+    10.211834801251143
+   ],
+   "langkah_kontak_H": 9.923660145180971,
+   "langkah_kontak_H_ci95": [
+    8.636493150115214,
+    11.267752557311074
+   ]
+  },
+  {
+   "kode": "ID0",
+   "tingkat": 1,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic_ens-seed0-ddqn",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 11,
+    "keluar_jalan": 1,
+    "tabrakan": 18
+   },
+   "roda_tak_tercapai_gagal": 29.88071188071188,
+   "roda_tak_tercapai_gagal_ci95": [
+    24.806685906685907,
+    34.914291726791724
+   ],
+   "roda_hanya_dilewati": 34.304232804232804,
+   "roda_hanya_dilewati_ci95": [
+    29.732804232804234,
+    38.79265873015873
+   ],
+   "dika": 34.20514670514671,
+   "dika_ci95": [
+    29.26311628186628,
+    39.00999579124579
+   ],
+   "episode_gagal": 63.333333333333336,
+   "episode_gagal_ci95": [
+    46.666666666666664,
+    80.0
+   ],
+   "gagal_persepsi_lintasan": 2.083333333333333,
+   "gagal_persepsi_lintasan_ci95": [
+    0.0,
+    4.861111111111111
+   ],
+   "terlambat_lintasan": 0.0,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_frame": 14.423211479984449,
+   "gagal_persepsi_frame_ci95": [
+    11.668109128736953,
+    17.34787126685128
+   ],
+   "palsu_top_frame": 15.082298688337694,
+   "palsu_top_frame_ci95": [
+    12.253317826997364,
+    18.215650510854935
+   ],
+   "langkah_kontak_H": 16.262548014290648,
+   "langkah_kontak_H_ci95": [
+    14.913367052135513,
+    17.627451334552006
+   ]
+  },
+  {
+   "kode": "ID0",
+   "tingkat": 1,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic_ens-seed0-ep117",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 21,
+    "tabrakan": 9
+   },
+   "roda_tak_tercapai_gagal": 47.4534632034632,
+   "roda_tak_tercapai_gagal_ci95": [
+    43.314643458393455,
+    51.740416065416056
+   ],
+   "roda_hanya_dilewati": 47.756493506493506,
+   "roda_hanya_dilewati_ci95": [
+    43.52109187109187,
+    51.98328823953823
+   ],
+   "dika": 56.25517075517075,
+   "dika_ci95": [
+    51.61596320346321,
+    60.935972823472824
+   ],
+   "episode_gagal": 30.0,
+   "episode_gagal_ci95": [
+    13.333333333333334,
+    46.666666666666664
+   ],
+   "gagal_persepsi_lintasan": 9.567340067340067,
+   "gagal_persepsi_lintasan_ci95": [
+    5.158038720538721,
+    14.567207792207789
+   ],
+   "terlambat_lintasan": 0.0,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_frame": 24.400396612701684,
+   "gagal_persepsi_frame_ci95": [
+    20.387757383614577,
+    28.29746687945371
+   ],
+   "palsu_top_frame": 8.334479540846496,
+   "palsu_top_frame_ci95": [
+    7.303754296452779,
+    9.42465946524208
+   ],
+   "langkah_kontak_H": 12.319309049663495,
+   "langkah_kontak_H_ci95": [
+    10.959902429935276,
+    13.682248989581751
+   ]
+  },
+  {
+   "kode": "ID0",
+   "tingkat": 1,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic_ens-seed0-ep291",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 15,
+    "keluar_jalan": 15
+   },
+   "roda_tak_tercapai_gagal": 36.15644540644541,
+   "roda_tak_tercapai_gagal_ci95": [
+    27.49511483886484,
+    44.3116372053872
+   ],
+   "roda_hanya_dilewati": 51.579464596705975,
+   "roda_hanya_dilewati_ci95": [
+    42.77637831517142,
+    60.37295678459471
+   ],
+   "dika": 36.93566618566618,
+   "dika_ci95": [
+    27.97005772005772,
+    45.63071188071188
+   ],
+   "episode_gagal": 50.0,
+   "episode_gagal_ci95": [
+    33.333333333333336,
+    66.66666666666667
+   ],
+   "gagal_persepsi_lintasan": 11.469746728367419,
+   "gagal_persepsi_lintasan_ci95": [
+    6.314151365875504,
+    16.99261083743842
+   ],
+   "terlambat_lintasan": 0.0,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_frame": 25.14611473701647,
+   "gagal_persepsi_frame_ci95": [
+    20.593483442665928,
+    30.0394199125806
+   ],
+   "palsu_top_frame": 5.57144292245709,
+   "palsu_top_frame_ci95": [
+    4.825137968968618,
+    6.323297519984416
+   ],
+   "langkah_kontak_H": 11.370043714916756,
+   "langkah_kontak_H_ci95": [
+    9.309818987529079,
+    13.392059864555463
+   ]
+  },
+  {
+   "kode": "REG",
+   "tingkat": 1,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 30
+   },
+   "roda_tak_tercapai_gagal": 94.7368421052632,
+   "roda_tak_tercapai_gagal_ci95": [
+    94.7368421052632,
+    94.7368421052632
+   ],
+   "roda_hanya_dilewati": 94.7368421052632,
+   "roda_hanya_dilewati_ci95": [
+    94.7368421052632,
+    94.7368421052632
+   ],
+   "dika": 99.47368421052632,
+   "dika_ci95": [
+    98.94736842105264,
+    100.0
+   ],
+   "episode_gagal": 0.0,
+   "episode_gagal_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_lintasan": 0.0,
+   "gagal_persepsi_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "terlambat_lintasan": 0.0,
+   "terlambat_lintasan_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_frame": 5.480817503569691,
+   "gagal_persepsi_frame_ci95": [
+    5.2677661478260625,
+    5.7111318743692845
+   ],
+   "palsu_top_frame": 25.346634194767542,
+   "palsu_top_frame_ci95": [
+    24.947956914674528,
+    25.736434873093682
+   ],
+   "langkah_kontak_H": 2.3066556987007543,
+   "langkah_kontak_H_ci95": [
+    2.271293990048293,
+    2.342024692451416
+   ]
+  },
+  {
+   "kode": "REG",
+   "tingkat": 2,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 18,
+    "keluar_jalan": 1,
+    "tabrakan": 11
+   },
+   "roda_tak_tercapai_gagal": 55.964912280701746,
+   "roda_tak_tercapai_gagal_ci95": [
+    50.70175438596492,
+    61.05263157894737
+   ],
+   "roda_hanya_dilewati": 60.49512670565303,
+   "roda_hanya_dilewati_ci95": [
+    56.04653996101365,
+    65.34897660818714
+   ],
+   "dika": 79.64912280701756,
+   "dika_ci95": [
+    72.98245614035088,
+    85.08771929824563
+   ],
+   "episode_gagal": 40.0,
+   "episode_gagal_ci95": [
+    23.333333333333332,
+    56.666666666666664
+   ],
+   "gagal_persepsi_lintasan": 84.92592592592591,
+   "gagal_persepsi_lintasan_ci95": [
+    82.54361598440546,
+    87.37821637426899
+   ],
+   "terlambat_lintasan": 8.957115009746587,
+   "terlambat_lintasan_ci95": [
+    6.682017543859649,
+    11.413255360623777
+   ],
+   "gagal_persepsi_frame": 65.03350769106201,
+   "gagal_persepsi_frame_ci95": [
+    63.814568053144626,
+    66.47214138116223
+   ],
+   "palsu_top_frame": 39.99028787732613,
+   "palsu_top_frame_ci95": [
+    38.09504328601266,
+    42.05035181991174
+   ],
+   "langkah_kontak_H": 15.624773520501217,
+   "langkah_kontak_H_ci95": [
+    13.615966476022475,
+    17.554504508820585
+   ]
+  },
+  {
+   "kode": "REG",
+   "tingkat": 3,
+   "mode": "konstan",
+   "backend": "grid",
+   "label": "Epic",
+   "episode": 30,
+   "seed_ganda": 0,
+   "tanpa_verifikasi": 0,
+   "hook_gagal": 0,
+   "akhir": {
+    "finis": 30
+   },
+   "roda_tak_tercapai_gagal": 14.912280701754387,
+   "roda_tak_tercapai_gagal_ci95": [
+    13.333333333333336,
+    16.491228070175442
+   ],
+   "roda_hanya_dilewati": 14.912280701754387,
+   "roda_hanya_dilewati_ci95": [
+    13.333333333333334,
+    16.491228070175442
+   ],
+   "dika": 34.91228070175439,
+   "dika_ci95": [
+    32.10526315789474,
+    37.54385964912281
+   ],
+   "episode_gagal": 0.0,
+   "episode_gagal_ci95": [
+    0.0,
+    0.0
+   ],
+   "gagal_persepsi_lintasan": 89.29824561403508,
+   "gagal_persepsi_lintasan_ci95": [
+    87.36842105263159,
+    91.22807017543862
+   ],
+   "terlambat_lintasan": 48.24561403508772,
+   "terlambat_lintasan_ci95": [
+    46.14035087719298,
+    50.35087719298246
+   ],
+   "gagal_persepsi_frame": 77.1014880831108,
+   "gagal_persepsi_frame_ci95": [
+    76.5715472963149,
+    77.6356832218912
+   ],
+   "palsu_top_frame": 7.452730104854896,
+   "palsu_top_frame_ci95": [
+    7.13291636050343,
+    7.811636843968232
+   ],
+   "langkah_kontak_H": 41.82295446733355,
+   "langkah_kontak_H_ci95": [
+    40.904590344389355,
+    42.67154180536719
+   ]
+  }
+ ],
+ "regresi": []
+}

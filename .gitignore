@@ -15,3 +15,5 @@ __pycache__/
 15_monitor_keputusan/hasil_risiko/fitur/
 13_ensemble/offline/hasil/U_*.npy
 12_lingkungan/log_video/
+# [17 Des] label per lintasan dari analisis_skenario.py: bisa dibuat ulang seperti label_*.npz
+12_lingkungan/log_skenario/**/lintasan_*.csv
