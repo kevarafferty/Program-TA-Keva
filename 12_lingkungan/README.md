@@ -105,3 +105,39 @@ Penyelarasan: baris *t* = state dari frame sebelum aksi *t* + persepsi yang meng
 - Uji end-to-end memakai CARLA **tiruan**: membuktikan alur kode, penyelarasan log, toggle, transisi, dan state identik dengan logika Dika, **bukan** bahwa render/fisika CARLA berperilaku seperti diharapkan. Itu tugas Langkah A dan B.
 - Setelah setiap run, jalankan `python cek_kualitas_run.py --run log_skenario\<folder_run>` sebelum analisis.
 - Belum: pelabel kegagalan per lintasan lubang dan skrip analisis Fase 2 (membaca log ini).
+
+## Uji logika DQN + ukuran lubang (Bimbingan 3, 21 Des 2026)
+
+Disetujui Keva 21 Des: L1–L5 + T1–T2 (T3 tekstur Low tidak dibuat: butuh build ulang). Semua backend **spawn**.
+Satu grup lubang per episode supaya lajur ego saat mendekat pasti lajur spawn (agen Dika tidak punya insentif kembali
+ke lajur kanan). Grup di x −276…−262, finis x −225 (episode ±50 m, jauh lebih pendek dari 140 s).
+
+| Kode | Tata letak (E = lajur ego/spawn, S = lajur kiri) | Aksi benar (`aksi_benar` di GT) |
+|---|---|---|
+| L1 | S, S berjarak 4–6 m | `lurus` |
+| L2 | E, E berjarak 4–6 m | `kiri_dan_tahan` |
+| L3 | E lalu S, 4–8 m | `kiri_lalu_kanan` |
+| L4 | S lalu E, 4–8 m | `lurus_lalu_kiri` |
+| L5 | E dan S berdampingan (geser ≤ 1 m), jalan tertutup | `lurus_kontak_tak_terhindar` |
+| T1 | 15–25 lubang kecil/100 m, skala 0,2–0,35 (0,4–0,7 × 0,6–1,05 m), y acak | per lubang: hindari bila di jalur roda |
+| T2 | 1 lubang kecil skala 0,2 (0,4 × 0,6 m), tepi dalam 0,2 m di luar roda depan, offset awal y = 0 | `lurus` |
+
+- Lubang kecil memakai atribut `scale` blueprint `static.prop.mesh` (seragam). Extent GT ikut diskalakan.
+- Seed sama → posisi x grup sama untuk L1–L5 (desain berpasangan).
+- Verifikasi lubang: hanya lubang ukuran standar yang wajib tampak; lubang kecil dicek dan dicatat saja (`kecil` di meta).
+- Grup + aksi benar ada di `meta_*.json` (`tata_letak.grup`) dan di tiap entri GT (`grup`, `grup_pola`, `aksi_benar`).
+
+Langkah (Keva, CarlaUE4.exe build tetap terbuka, env `carla_env`):
+
+```
+python -m pytest -q tests\test_generator.py tests\test_skenario.py
+python uji_carla_24_25.py skala
+python jalankan_skenario.py --kode L1 --tingkat 1 --backend spawn --episodes 1
+python jalankan_skenario.py --kode T2 --tingkat 1 --backend spawn --episodes 1
+python jalankan_matriks.py --set logika --cek
+python jalankan_matriks.py --set logika
+```
+
+`skala` lulus bila `"lulus": true` di `uji_carla/skala.json` (luas lubang skala 0,2 jauh lebih kecil dari skala 1).
+Jika gagal: T1/T2 butuh aset baru (build ulang) → jalankan `--kondisi` tanpa T1/T2 dulu.
+Belum: skrip penilaian aksi benar per grup (#50).

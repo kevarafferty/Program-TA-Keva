@@ -39,6 +39,9 @@ OFFSET_ID0 = dict(offset_x=2.0, offset_y=0.5, heading_deg=0.0)   # sama dengan b
 # Tata letak ID-0: jarang–sedang (Dika = 7,5 lubang/100 m; ID-0 sengaja di bawahnya)
 TL_ID0 = dict(pola="acak", kerapatan_per_100m=(2.0, 5.0), jarak_min_m=10.0, jarak_min_selajur_m=10.0)
 
+# Uji logika DQN (Bimbingan 3): satu grup per episode, x grup -276..-262, finis 15 m setelah grup
+TL_LOGIKA = dict(pola="logika", n_grup=1, x_grup=(-276.0, -262.0), x_finis=-225.0, jitter_lateral_m=0.2)
+
 # ---------------------------------------------------------------------------------------------
 # Katalog. Field per tingkat (semua opsional, default = ID-0):
 #   cuaca      : {"basis": nama preset | [daftar, dipilih per seed], "menuju": preset, "f": 0..1,
@@ -141,6 +144,29 @@ KATALOG: Dict[str, dict] = {
                                                 jarak_min_m=5.0), backend_wajib="spawn"),
                         3: dict(tata_letak=dict(pola="pasangan_rapat", n_pasangan_rapat=4, jarak_pasangan_m=(4.0, 5.5),
                                                 jarak_min_m=4.0), backend_wajib="spawn")}),
+
+    # [21 Des, Bimbingan 3] Uji logika DQN Dika: satu grup lubang rapat per episode, aksi benar ditentukan
+    # di generator_tata_letak.GRUP_LOGIKA. Episode pendek: finis 15 m setelah grup (x -225). Cuaca ID-0.
+    # Disetujui Keva 21 Des (L1-L5 + T1-T2; T3 tekstur Low tidak dibuat karena butuh build ulang).
+    "L1": dict(kelompok="Logika DQN", ket="Dua lubang rapat di lajur kiri, lajur ego bebas -> lurus",
+               transisi_bisa=False, tingkat={1: dict(tata_letak=dict(TL_LOGIKA, grup_pola="L1"), backend_wajib="spawn")}),
+    "L2": dict(kelompok="Logika DQN", ket="Dua lubang rapat di lajur ego -> kiri dan tahan",
+               transisi_bisa=False, tingkat={1: dict(tata_letak=dict(TL_LOGIKA, grup_pola="L2"), backend_wajib="spawn")}),
+    "L3": dict(kelompok="Logika DQN", ket="Lajur ego lalu lajur kiri, 4-8 m (chicane) -> kiri lalu kanan",
+               transisi_bisa=False, tingkat={1: dict(tata_letak=dict(TL_LOGIKA, grup_pola="L3"), backend_wajib="spawn")}),
+    "L4": dict(kelompok="Logika DQN", ket="Lajur kiri lalu lajur ego, 4-8 m -> lurus lalu kiri",
+               transisi_bisa=False, tingkat={1: dict(tata_letak=dict(TL_LOGIKA, grup_pola="L4"), backend_wajib="spawn")}),
+    "L5": dict(kelompok="Logika DQN", ket="Dua lubang berdampingan menutup jalan -> lurus (kontak tak terhindar)",
+               transisi_bisa=False, tingkat={1: dict(tata_letak=dict(TL_LOGIKA, grup_pola="L5", jitter_lateral_m=0.0,
+                                                                     jamin_lolos=False), backend_wajib="spawn")}),
+    "T1": dict(kelompok="Ukuran lubang", ket="Banyak lubang kecil (0,4-0,7 x 0,6-1,05 m), 15-25/100 m, posisi lateral acak",
+               transisi_bisa=False, tingkat={1: dict(tata_letak=dict(pola="kecil_banyak", kerapatan_per_100m=(15.0, 25.0),
+                                                                     skala=(0.2, 0.35)), backend_wajib="spawn")}),
+    # T2: offset lateral awal 0 supaya posisi lubang relatif terhadap jalur roda terkendali
+    "T2": dict(kelompok="Ukuran lubang", ket="Satu lubang kecil (0,4 x 0,6 m) di lajur ego di luar jalur roda -> lurus",
+               transisi_bisa=False, tingkat={1: dict(tata_letak=dict(TL_LOGIKA, grup_pola="T2", jitter_lateral_m=0.0,
+                                                                     skala=(0.2, 0.2)),
+                                                     spawn=dict(offset_y=0.0), backend_wajib="spawn")}),
 
     "E1": dict(kelompok="Gabungan", ket="Malam + hujan (A1 + A2 pada tingkat yang sama)", transisi_bisa=True,
                gabungan=("A1", "A2"), tingkat={1: {}, 2: {}, 3: {}}),

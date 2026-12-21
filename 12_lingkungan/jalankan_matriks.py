@@ -28,8 +28,17 @@ MATRIKS_BAWAAN = (
     + ["E1:1:konstan", "E2:1:konstan"]
 )
 
+# [21 Des, Bimbingan 3] Data tambahan kondisi keputusan: uji logika DQN + ukuran lubang + tingkat rapat
+# D1/C1 yang dulu hanya dicoba 1 episode. Semua butuh backend spawn (build tetap 22 Nov).
+MATRIKS_LOGIKA = (
+    ["L%d:1:konstan" % i for i in (1, 2, 3, 4, 5)] + ["T2:1:konstan", "T1:1:konstan"]
+    + ["D1:2:konstan", "D1:3:konstan", "C1:2:konstan", "C1:3:konstan"]
+)
+
 ap = argparse.ArgumentParser()
-ap.add_argument("--kondisi", nargs="+", default=MATRIKS_BAWAAN)
+ap.add_argument("--kondisi", nargs="+", default=None)
+ap.add_argument("--set", default="bawaan", choices=["bawaan", "logika"],
+                help="matriks bawaan (#28, grid) atau logika (Bimbingan 3, otomatis --backend spawn)")
 ap.add_argument("--episodes", type=int, default=30)
 ap.add_argument("--seed_awal", type=int, default=0)
 ap.add_argument("--backend", default="grid")
@@ -40,6 +49,10 @@ ap.add_argument("--detik_per_episode", type=float, default=140.0, help="untuk pe
 ap.add_argument("--cek", action="store_true")
 ap.add_argument("--lain", nargs=argparse.REMAINDER, default=[], help="argumen tambahan untuk jalankan_skenario.py")
 a = ap.parse_args()
+if a.kondisi is None:
+    a.kondisi = list(MATRIKS_LOGIKA if a.set == "logika" else MATRIKS_BAWAAN)
+if a.set == "logika":
+    a.backend = "spawn"
 
 LOG = os.path.join(DIR, "log_skenario", "jalankan_matriks.log")
 
