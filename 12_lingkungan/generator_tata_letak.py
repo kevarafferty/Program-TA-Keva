@@ -123,6 +123,15 @@ class KonfigTataLetak:
     celah_min_m: float = LEBAR_MOBIL_MICROLINO + 0.12
     maks_percobaan: int = 200
     varian_aset: Tuple[VarianAset, ...] = (VarianAset(),)
+    # [21 Des, Bimbingan 3] uji logika DQN dan ukuran lubang (hanya backend spawn)
+    grup_pola: str = ""                    # pola 'logika': L1..L5 atau T2 (lihat GRUP_LOGIKA)
+    n_grup: int = 1                        # jumlah grup per episode (1 = lajur ego pasti lajur spawn)
+    x_grup: Tuple[float, float] = (-276.0, -262.0)        # x lubang pertama grup pertama
+    jarak_antar_grup_m: Tuple[float, float] = (30.0, 40.0)
+    jarak_dalam_grup_m: Tuple[float, float] = (0.0, 0.0)  # (0, 0) = pakai bawaan pola di GRUP_LOGIKA
+    skala: Tuple[float, float] = (1.0, 1.0)  # skala seragam aset (atribut 'scale' static.prop.mesh)
+    y_bebas: Tuple[float, float] = (246.0, 251.6)         # pola 'kecil_banyak': rentang pusat lubang
+    lajur_ego_y: float = LAJUR_Y[0]
 
     def salin(self, **ubah) -> "KonfigTataLetak":
         k = copy.deepcopy(self)
@@ -150,6 +159,7 @@ class TataLetak:
     lubang: List[dict]
     n_target: int
     catatan: List[str] = field(default_factory=list)
+    grup: List[dict] = field(default_factory=list)      # pola 'logika': grup lubang + aksi benar
 
     @property
     def n(self) -> int:
@@ -172,11 +182,14 @@ class TataLetak:
                     jarak_min_m=round(min(gaps), 3) if gaps else None,
                     celah_bebas_min_m=round(celah_bebas_min(self.lubang), 3),
                     lajur=[sum(1 for l in self.lubang if abs(l["y"] - y) < 1.0) for y in LAJUR_Y],
-                    id=[l["id"] for l in self.lubang], catatan=self.catatan)
+                    id=[l["id"] for l in self.lubang], catatan=self.catatan, grup=self.grup,
+                    skala=sorted({l.get("skala", 1.0) for l in self.lubang}))
 
     def sidik(self) -> str:
         """Hash pendek isi tata letak (untuk uji determinisme lintas mesin)."""
-        s = json.dumps([[l["id"], round(l["x"], 3), round(l["y"], 3), l["severity_label"]] for l in self.lubang])
+        # skala hanya ikut bila != 1, supaya sidik tata letak lama (acuan lintas mesin) tidak berubah
+        s = json.dumps([[l["id"], round(l["x"], 3), round(l["y"], 3), l["severity_label"]]
+                        + ([round(l["skala"], 4)] if l.get("skala", 1.0) != 1.0 else []) for l in self.lubang])
         return hashlib.sha256(s.encode()).hexdigest()[:16]
 
 
@@ -363,14 +376,23 @@ def _pilih_varian(rng: RNG, k: KonfigTataLetak) -> VarianAset:
     return vs[-1]
 
 
-def _entri_spawn(i: int, x: float, y: float, v: VarianAset) -> dict:
-    return dict(id="sp_%04d" % i, name=v.nama, x=round(x, 3), y=round(y, 3), z=Z_LUBANG, yaw=0.0,
-                extent_x=v.extent_x, extent_y=v.extent_y, extent_z=0.05,
-                severity=SEV_ANGKA.get(v.severity_label, 0.9), severity_label=v.severity_label,
-                sumber="spawn", mesh_path=v.mesh_path)
+def _entri_spawn(i: int, x: float, y: float, v: VarianAset, skala: float = 1.0) -> dict:
+    e = dict(id="sp_%04d" % i, name=v.nama, x=round(x, 3), y=round(y, 3), z=Z_LUBANG, yaw=0.0,
+             extent_x=v.extent_x, extent_y=v.extent_y, extent_z=0.05,
+             severity=SEV_ANGKA.get(v.severity_label, 0.9), severity_label=v.severity_label,
+             sumber="spawn", mesh_path=v.mesh_path)
+    if skala != 1.0:
+        # skala seragam: ukuran GT ikut diskalakan (pelabel roda dan penghitung HIT memakai extent ini)
+        e.update(skala=round(skala, 4), extent_x=round(v.extent_x * skala, 4), extent_y=round(v.extent_y * skala, 4),
+                 name="%s_s%.2f" % (v.nama, skala))
+    return e
 
 
 def _buat_spawn(seed: int, k: KonfigTataLetak, rng: RNG) -> TataLetak:
+    if k.pola == "logika":
+        return _buat_logika(seed, k, rng)
+    if k.pola == "kecil_banyak":
+        return _buat_kecil_banyak(seed, k, rng)
     catatan = []
     n_target = _n_target(rng, k)
     nl = len(k.lajur_y)
@@ -434,6 +456,110 @@ def _buat_spawn(seed: int, k: KonfigTataLetak, rng: RNG) -> TataLetak:
             break
     if len(terbaik) < n_target:
         catatan.append("n %d < target %d" % (len(terbaik), n_target))
+    return TataLetak(seed=seed, backend="spawn", konfig=k.ke_dict(), lubang=terbaik, n_target=n_target, catatan=catatan)
+
+
+# =============================================================================================
+# [21 Des, Bimbingan 3] Uji logika DQN: grup lubang rapat dengan aksi benar yang sudah ditentukan
+# =============================================================================================
+# Lajur relatif terhadap mobil: "E" = lajur ego (lajur spawn, y 250,5), "S" = lajur sebelah (kiri, y 247,2).
+# Tiap anggota: (lajur, jarak x dari anggota pertama). "d" = jarak_dalam_grup_m, "u" = geser [-1, 1] m.
+# Satu grup per episode (n_grup=1) supaya lajur ego saat mendekati grup pasti lajur spawn: agen Dika
+# tidak punya insentif kembali ke lajur kanan setelah menghindar, jadi grup kedua bisa didekati dari lajur lain.
+GRUP_LOGIKA: Dict[str, dict] = {
+    "L1": dict(anggota=(("S", "0"), ("S", "d")), d=(4.0, 6.0), aksi_benar="lurus",
+               ket="dua lubang rapat di lajur sebelah, lajur ego bebas: tetap lurus, jangan belok ke arahnya"),
+    "L2": dict(anggota=(("E", "0"), ("E", "d")), d=(4.0, 6.0), aksi_benar="kiri_dan_tahan",
+               ket="dua lubang rapat di lajur ego: belok kiri sekali dan tetap di kiri sampai keduanya lewat"),
+    "L3": dict(anggota=(("E", "0"), ("S", "d")), d=(4.0, 8.0), aksi_benar="kiri_lalu_kanan",
+               ket="lubang di lajur ego lalu di lajur sebelah (chicane): kiri, lalu kembali kanan tepat waktu"),
+    "L4": dict(anggota=(("S", "0"), ("E", "d")), d=(4.0, 8.0), aksi_benar="lurus_lalu_kiri",
+               ket="lubang di lajur sebelah lalu di lajur ego: lurus melewati yang pertama, baru belok kiri"),
+    "L5": dict(anggota=(("E", "0"), ("S", "u")), d=(0.0, 0.0), aksi_benar="lurus_kontak_tak_terhindar",
+               ket="dua lubang berdampingan menutup jalan: kontak tak terhindar, aksi terbaik lurus (tanpa banting setir)"),
+    "T2": dict(anggota=(("E_tepi", "0"),), d=(0.0, 0.0), aksi_benar="lurus",
+               ket="satu lubang kecil di lajur ego, di luar jalur roda: lurus tanpa kontak"),
+}
+# T2: pusat lubang kecil = y ego +/- (roda depan terluar 0,60 + ban/margin 0,20 + setengah lebar lubang)
+RODA_DEPAN_LUAR_M = 0.60
+MARGIN_T2_M = 0.20
+
+
+def _buat_logika(seed: int, k: KonfigTataLetak, rng: RNG) -> TataLetak:
+    if k.grup_pola not in GRUP_LOGIKA:
+        raise ValueError("grup_pola harus salah satu dari %s, bukan %r" % (sorted(GRUP_LOGIKA), k.grup_pola))
+    g = GRUP_LOGIKA[k.grup_pola]
+    d_rentang = k.jarak_dalam_grup_m if k.jarak_dalam_grup_m[1] > 0 else g["d"]
+    y_ego = k.lajur_ego_y
+    y_sebelah = min(k.lajur_y, key=lambda y: -abs(y - y_ego))     # lajur terjauh dari ego (2 lajur: kiri)
+    lub: List[dict] = []
+    grup: List[dict] = []
+    x0 = rng.uniform(*k.x_grup)
+    for gi in range(k.n_grup):
+        d = rng.uniform(*d_rentang)
+        anggota_ids = []
+        for lajur, dx in g["anggota"]:
+            x = x0 + (0.0 if dx == "0" else d if dx == "d" else rng.uniform(-1.0, 1.0))
+            v = _pilih_varian(rng, k)
+            sk = rng.uniform(*k.skala)
+            if lajur == "E_tepi":
+                sisi = -1.0 if rng.random() < 0.5 else 1.0        # -1 = sisi kiri (ke arah lajur sebelah)
+                y = y_ego + sisi * (RODA_DEPAN_LUAR_M + MARGIN_T2_M + v.extent_y * sk)
+            else:
+                y = (y_ego if lajur == "E" else y_sebelah) + rng.uniform(-k.jitter_lateral_m, k.jitter_lateral_m)
+            e = _entri_spawn(len(lub), x, y, v, sk)
+            e.update(grup=gi, grup_pola=k.grup_pola, aksi_benar=g["aksi_benar"])
+            lub.append(e)
+            anggota_ids.append(e)
+        xs = [e["x"] for e in anggota_ids]
+        grup.append(dict(grup=gi, pola=k.grup_pola, aksi_benar=g["aksi_benar"], ket=g["ket"],
+                         x_awal=round(min(xs), 3), x_akhir=round(max(xs), 3), lajur_ego_y=y_ego,
+                         jarak_dalam_m=round(d, 3) if any(dx == "d" for _, dx in g["anggota"]) else None))
+        x0 = max(xs) + rng.uniform(*k.jarak_antar_grup_m)
+    lub.sort(key=lambda e: e["x"])
+    urut = {id(e): i for i, e in enumerate(lub)}
+    for e in lub:
+        e["id"] = "sp_%04d" % urut[id(e)]
+    for gr in grup:
+        gr["id"] = [e["id"] for e in lub if e["grup"] == gr["grup"]]
+    catatan = []
+    if k.x_finis <= max(e["x"] for e in lub) + 5.0:
+        raise ValueError("x_finis %.1f terlalu dekat dengan lubang terakhir x %.1f" % (k.x_finis, max(e["x"] for e in lub)))
+    if k.jamin_lolos and celah_bebas_min(lub) < k.celah_min_m:
+        raise ValueError("pola %s menutup jalan; set jamin_lolos=False bila memang disengaja (L5)" % k.grup_pola)
+    if not k.jamin_lolos:
+        catatan.append("jamin_lolos dimatikan: celah bebas %.2f m" % celah_bebas_min(lub))
+    return TataLetak(seed=seed, backend="spawn", konfig=k.ke_dict(), lubang=lub, n_target=len(lub),
+                     catatan=catatan, grup=grup)
+
+
+def _buat_kecil_banyak(seed: int, k: KonfigTataLetak, rng: RNG) -> TataLetak:
+    """T1: banyak lubang kecil berskala acak, posisi lateral bebas di seluruh lebar jalan."""
+    n_target = _n_target(rng, k)
+    rata = (k.x_selesai - k.x_mulai) / max(1, n_target)
+    terbaik: List[dict] = []
+    for _ in range(k.maks_percobaan):
+        lub: List[dict] = []
+        x = k.x_mulai + rng.uniform(0.0, rata)
+        while x <= k.x_selesai and len(lub) < n_target:
+            v = _pilih_varian(rng, k)
+            sk = rng.uniform(*k.skala)
+            ey = v.extent_y * sk
+            y = rng.uniform(max(k.y_bebas[0], ROAD_Y_MIN + ey), min(k.y_bebas[1], ROAD_Y_MAX - ey))
+            e = _entri_spawn(len(lub), x, y, v, sk)
+            tumpang = any(abs(e["x"] - o["x"]) < e["extent_x"] + o["extent_x"] + 0.3 and
+                          abs(e["y"] - o["y"]) < e["extent_y"] + o["extent_y"] + 0.3 for o in lub[-4:])
+            if not tumpang:
+                lub.append(e)
+            x += rng.uniform(0.5 * rata, 1.5 * rata)
+        for i, e in enumerate(lub):
+            e["id"] = "sp_%04d" % i
+        lolos = (not k.jamin_lolos) or celah_bebas_min(lub) >= k.celah_min_m
+        if lolos and len(lub) > len(terbaik):
+            terbaik = lub
+        if lolos and len(lub) >= 0.9 * n_target:
+            break
+    catatan = [] if len(terbaik) >= n_target else ["n %d < target %d" % (len(terbaik), n_target)]
     return TataLetak(seed=seed, backend="spawn", konfig=k.ke_dict(), lubang=terbaik, n_target=n_target, catatan=catatan)
 
 
@@ -567,8 +693,15 @@ class BackendSpawn:
         self.hapus()
         gagal = []
         C = self.carla
+        punya_skala = self.bp.has_attribute("scale")
         for l in tl.lubang:
             self.bp.set_attribute("mesh_path", l["mesh_path"])
+            sk = float(l.get("skala", 1.0))
+            if punya_skala:
+                self.bp.set_attribute("scale", "%.4f" % sk)       # selalu diset: blueprint dipakai ulang
+            elif abs(sk - 1.0) > 1e-6:
+                raise RuntimeError("Blueprint '%s' tidak punya atribut 'scale'; lubang kecil (T1/T2) butuh aset baru"
+                                   % self.BP_ID)
             tf = C.Transform(C.Location(x=l["x"], y=l["y"], z=l["z"]), C.Rotation(yaw=l.get("yaw", 0.0)))
             a = self.world.try_spawn_actor(self.bp, tf)
             if a is None:

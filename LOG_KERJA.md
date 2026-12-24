@@ -912,3 +912,65 @@ Kesimpulan:
 - **Q π_Dika hampir tidak menambah informasi** (semua vs semua tanpa Q: 0,882 vs 0,880) dan **merusak generalisasi** tabrakan ke kondisi keputusan baru (0,781 → 0,613).
 - **Model linear sederhana di atas besaran fisik lebih kokoh** daripada MLP untuk kondisi yang belum dilihat (0,780/0,877 vs 0,739/0,613). MLP hanya unggul untuk kontak di kondisi yang sudah dilihat (0,882). Usulan: linear-fisik sebagai monitor keputusan utama, MLP sebagai pembanding.
 - Ambang (model E1, ambang dari validasi): tabrakan tertangkap 93% dengan peringatan median 1,5 s, alarm palsu 1,7/menit di nominal (TPR val 0,8). Kontak: 93% tertangkap, tetapi alarm palsu 8,5/menit dan 26% langkah aman beralarm → terlalu sering untuk memicu MRM langsung; perlu histeresis/ambang di arbiter (#34).
+
+## 2026-12-17 (Kamis) 16.30 — #45 perekam video diperiksa dan diperkuat sebelum dijalankan malam ini (Claude)
+
+Sudah: kode #45 belum pernah dijalankan, jadi diperiksa dulu dan diuji dengan env/YOLO tiruan (citra 640×640 BGR, kotak, HUD, 20 fps → video 640×710 waktu nyata).
+- Perbaikan bug: episode yang terputus (CARLA crash) dulu meninggalkan MP4 > 100 kB yang dianggap "ada", sehingga kondisi itu tidak direkam ulang. Sekarang video ditulis ke `tmp_video_*.mp4` dan baru diganti nama kalau episode selesai normal.
+- `rekam_video_matriks.py`: urutan prioritas (ID0, D1, REG, lalu satu tingkat tiap skenario OD, baru sisanya), batas 15 menit per episode, `--carla_exe` untuk buka/restart CARLA otomatis kalau crash, `--kumpulkan` (salin ke `Video/` + `daftar_video.csv` berisi akhir/hits/avoids; `--h264` opsional lewat imageio-ffmpeg). `Video/` diabaikan git.
+- Instruksi langkah demi langkah ada di Claude Doc "Instruksi rekam video episode ID & OD".
+
+Belum: menjalankan di CARLA (Keva, malam 17 Des). Video seed 0 mirip, tidak identik, dengan episode seed 0 di #28.
+
+## 2026-12-21 (Senin) 10.40 — hasil Bimbingan 3 (18 Des, Pak Yul) dicatat + usulan matriks skenario lubang rapat (Claude mencatat dari laporan Keva)
+
+Keputusan Bimbingan 3:
+1. **Keputusan 1 disetujui: tanpa ensemble** (opsi B tetap). #26 tetap ditutup.
+2. **Label monitor persepsi disetujui** (kontak roda; label YOLO sebagai pembanding). → catatan #29.
+3. **Monitor keputusan utama disetujui** (linear di atas 6 besaran fisik; MLP pembanding). → catatan #30.
+4. **Keputusan 4 (generalisasi lemah ke kondisi keputusan baru): tambah data**, bukan diterima sebagai batasan. → #49, #50 baru.
+5. **Permintaan baru:** konfigurasi lubang dibuat lebih rapat dan dirancang untuk menguji logika DQN Dika (contoh Pak Yul: dua lubang berdekatan di lajur kiri → mobil seharusnya tetap lurus, tidak belok kiri). → #46, #47 baru.
+6. **Permintaan baru:** tekstur/ukuran lubang dibedakan (contoh: lubang kecil tapi banyak). → #48 baru.
+
+Pemeriksaan kode sebelum merancang (Claude):
+- State DQN Dika hanya memuat **satu** kotak YOLO (confidence tertinggi: cx, cy, w, h, severity EMA) + kecepatan, setir, akselerasi, posisi y, tabrakan. Dengan dua lubang yang berdekatan, agen hanya "melihat" salah satunya per langkah. Ini mekanisme utama yang diuji skenario baru.
+- Aksi: 0 lurus, 1 belok kiri (steer −0,35), 2 belok kanan (+0,35), throttle 0,3 (±7 km/jam).
+- Geometri: lajur kanan (spawn) y 250,5, lajur kiri y 247,2; lubang High 2 × 3 m (hampir selebar lajur); sisa ruang kanan lajur spawn ±0,6 m sebelum tembok. Roda Microlino: depan ±0,60 m, belakang ±0,36 m dari sumbu.
+- Matriks #28 hanya memakai backend grid (19 slot Dika, jarak ≥ 8,7 m). D1 t2 dan C1 t2 (spawn) baru dicoba 1 episode masing-masing (22 Nov). Backend spawn hanya punya satu aset (High 2 × 3 m); blueprint `static.prop.mesh` punya atribut `scale` (belum pernah diuji). Tekstur Low (retak) hanya ada sebagai objek peta 7–9 m.
+
+Usulan matriks (menunggu persetujuan Keva, detail di Claude Doc "Matriks skenario uji logika DQN"): L1–L5 (konfigurasi rapat dengan aksi benar) + T1–T3 (ukuran/tekstur). TODO_TA.csv: catatan #26/#29/#30, butir baru #46–#50.
+
+Catatan jadwal: #31 (uji H1–H3, 22–24 Des) bergantung pada #30, yang sekarang menunggu data tambahan #49–#50 (selesai ±30 Des) → #31 dst. kemungkinan bergeser ±1 minggu. Bab II (#33) masih terlambat.
+
+Belum: persetujuan matriks (Keva), lalu implementasi #47–#48 (Claude), run CARLA #49 (Keva, malam).
+
+## 2026-12-21 (Senin) 11.00 — perekam video demo Tugas Besar AISO (Claude; bukan pekerjaan TA)
+
+Untuk tugas besar AI untuk Sistem Otonom (topik TA Kak Dika, bagian Keva: source code + video demo, tenggat 23 Des 23.59).
+- Baru: `12_lingkungan/perekam_demo.py` (frame 1920×1080: kamera kejar + kamera agen/kotak YOLO + alur sensing→persepsi→state→DQN→aksi + batang Q) dan `16_demo_aiso/rekam_demo.py` (6 klip bawaan seed 0: REG t1 kejar/atas, REG t2, REG t3, A2 t2 transisi, C2 t1; `--kumpulkan --h264` ke `16_demo_aiso/footage/`).
+- Diubah: `jalankan_skenario.py` → `--video 2`, `--sudut_kejar`, `--res_kejar` (tanda `[AISO]`). `--video 0/1` tidak berubah; folder demo berakhiran `_demo`, tidak tercampur dengan data TA/#45. `.gitignore`: `16_demo_aiso/log_demo/`, `footage/`.
+- Diuji tanpa CARLA (YOLO/sensor tiruan): tata letak frame, siklus kamera kejar (pasang di `buka`, lepas di `tutup`), video 1920×1080 20 fps terbaca. Belum diuji di CARLA sungguhan.
+
+## 2026-12-21 (Senin) 14.05 — #46 disetujui, #47–#48 kode skenario uji logika DQN + lubang kecil (Claude)
+
+Keva menyetujui L1–L5 + T1–T2 (13.57). T3 (tekstur Low) tidak dibuat karena butuh build ulang.
+
+Sudah (kode di `12_lingkungan/`, commit 79a3799 di branch `claude/project-thread-glljfx`, sudah disalin ke laptop):
+- `generator_tata_letak.py`: pola `logika` (tabel `GRUP_LOGIKA`: anggota grup, jarak, `aksi_benar`) dan `kecil_banyak` (T1). Lubang kecil = atribut `scale` `static.prop.mesh` (seragam); extent GT ikut diskalakan. Tiap entri GT membawa `grup`, `grup_pola`, `aksi_benar`; `tata_letak.grup` di meta.
+- **Satu grup per episode**, x −276…−262, finis x −225 (episode ±50 m). Alasan: agen Dika tidak punya insentif kembali ke lajur kanan setelah menghindar, jadi grup kedua dalam episode yang sama bisa didekati dari lajur lain dan aksi benarnya jadi tidak pasti.
+- Seed sama → posisi x grup sama untuk L1–L5 (desain berpasangan). T2: offset awal y = 0, lubang 0,4 × 0,6 m dengan tepi dalam 0,2 m di luar roda depan.
+- `env_skenario.py`: verifikasi hanya wajib untuk lubang ukuran standar; lubang kecil dicek dan dicatat (`kecil`), tidak menggagalkan episode (tak terdeteksi = temuan persepsi).
+- `jalankan_matriks.py --set logika` = L1–L5, T2, T1, D1 t2–t3, C1 t2–t3 (11 kondisi × 30 ep, spawn). Perkiraan ±8 jam (episode L/T2 pendek).
+- `uji_carla_24_25.py skala`: cek apakah `scale` benar-benar mengecilkan lubang (luas piksel vs skala 1) + YOLO.
+- Uji tanpa CARLA: 200 lulus (generator, skenario, label), termasuk uji baru untuk lajur/jarak tiap pola, L5 menutup jalan, T2 di luar jalur roda, T1, atribut scale. Uji e2e butuh YOLO + TensorFlow (hanya di laptop), belum dijalankan.
+
+Belum: (Keva) `uji_carla_24_25.py skala` + 1 episode L1 dan T2 di CARLA (±10 menit), lalu `jalankan_matriks.py --set logika` semalam (#49). (Claude) skrip penilaian aksi benar per grup (#50).
+
+## 2026-12-22 (Selasa) 21.30 — bahan tubes AISO: a_v, gambar, paket laporan, paket source code (Claude; bukan pekerjaan TA)
+
+- Footage demo 6 klip selesai 22 Des 06.29 (Keva), dipakai mentah tanpa edit.
+- `16_demo_aiso/evaluasi/hitung_av.py`: a_v ISO 2631-1 dari pose log REG t1–t3 (30 seed masing-masing, build tetap): 0,365 / 0,380 / 0,363 m/s². Longitudinal d(v)/dt, lateral v·laju yaw, vertikal d²z/dt²; turunan kedua x, y dibuang (derau kuantisasi, a_y RMS +60%).
+- Temuan: objek lubang mengangkat mobil sampai ±4,5 cm saat dilindas; a_wz vs HIT per episode r = 0,98. Log langkah tidak memuat akselerasi IMU per sumbu (s7 = |a|/10 termasuk gravitasi).
+- Waktu satu langkah lengkap (render + YOLO + DQN + log) 44–49 ms dari `ringkasan_episode.csv` REG. `evaluasi/ukur_latensi.py` (YOLO/DQN tanpa CARLA) ditulis, belum dijalankan.
+- `16_demo_aiso/gambar/` (7 frame + montase), `paket_laporan/` + `paket_laporan.zip` (BAHAN_LAPORAN.md untuk Iqnastiar), `tubes_aiso_source/` + `tubes_aiso_source.zip` (79 berkas, README). `.gitignore` diperbarui.
+- Belum: jalankan `ukur_latensi.py` (Keva), isi tabel latensi di BAHAN_LAPORAN.md, izin Dika untuk bobot model.

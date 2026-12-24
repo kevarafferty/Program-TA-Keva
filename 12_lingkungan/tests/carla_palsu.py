@@ -125,7 +125,7 @@ class BP:
 
 class Library:
     def __init__(self, ids):
-        self.bps = {i: BP(i, ("mesh_path",) if i == "static.prop.mesh" else ()) for i in ids}
+        self.bps = {i: BP(i, ("mesh_path", "scale") if i == "static.prop.mesh" else ()) for i in ids}
 
     def filter(self, pat):
         return [b for i, b in self.bps.items() if i == pat or (pat.endswith("*") and i.startswith(pat[:-1]))]

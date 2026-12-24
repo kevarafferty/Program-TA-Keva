@@ -7,6 +7,8 @@ Subperintah (CarlaUE4.exe sudah terbuka, env carla_env):
   python uji_carla_24_25.py toggle     render kamera dengan lubang nyala / mati / separuh -> PNG + selisih piksel
   python uji_carla_24_25.py spawn [--mesh /Game/...]   cek blueprint static.prop.mesh, munculkan 1 lubang,
                                        lalu Microlino lewat di atasnya: ada tabrakan / guncangan?
+  python uji_carla_24_25.py skala --mesh /Game/Carla/Static/Lubang/SM_Lubang_High_2x3.SM_Lubang_High_2x3
+                                       [21 Des] atribut scale mengecilkan lubang? (T1/T2) -> skala.json + PNG
   python uji_carla_24_25.py kecepatan  tabel throttle -> kecepatan tunak Microlino (untuk C2)
   python uji_carla_24_25.py kecepatan --kendaraan vehicle.nissan.micra vehicle.citroen.c3 vehicle.tesla.model3   (C4)
   python uji_carla_24_25.py azimut     sapuan sun_azimuth_angle pada altitude 10° (untuk A4)
@@ -262,14 +264,80 @@ def uji_azimut(a, carla, c, w):
     simpan_kal(dict(azimut_menghadap_kamera=float(terbaik), azimut_catatan="otomatis dari uji_carla_24_25.py azimut; cek visual"))
 
 
+def uji_skala(a, carla, c, w):
+    """[21 Des] Lubang kecil T1/T2: atribut 'scale' static.prop.mesh benar-benar mengecilkan aset lubang?
+
+    Untuk tiap skala: munculkan 1 lubang di depan kamera Dika (8 m dan 6 m), simpan PNG, hitung luas piksel
+    yang berubah dibanding jalan kosong (harus ~ skala^2 x luas skala 1), lalu YOLO Dika (imgsz 320, conf 0,05).
+    """
+    import cv2
+    lib = w.get_blueprint_library()
+    bp = list(lib.filter("static.prop.mesh"))[0]
+    from generator_tata_letak import VarianAset
+    mesh = a.mesh or VarianAset().mesh_path            # aset lubang build tetap (22 Nov)
+    hasil = dict(atribut=[x.id for x in bp], punya_scale=bp.has_attribute("scale"), mesh=mesh, skala={})
+    if not hasil["punya_scale"]:
+        print("GAGAL: static.prop.mesh tidak punya atribut scale -> T1/T2 butuh aset baru")
+        json.dump(hasil, open(os.path.join(OUT, "skala.json"), "w"), indent=1); return
+    yolo = None
+    try:
+        from ultralytics import YOLO
+        yolo = YOLO(os.path.join(a.dir_dika, "Yolo", "best_pure.pt"))
+    except Exception as e:
+        hasil["yolo_error"] = repr(e)
+    g = BackendGrid(w, carla, muat_slot_grid(a.gt))
+    g.matikan_semua()
+    x0, y0 = -255.0, 250.5
+    kosong = {}
+    for d in (8.0, 6.0):
+        cam, buf = kamera_dika(carla, w, carla.Transform(carla.Location(x=x0 - d, y=y0, z=2.0), carla.Rotation(pitch=-15)))
+        kosong[d] = ambil(w, buf); cam.destroy()
+    try:
+        for sk in a.skala:
+            bp.set_attribute("mesh_path", mesh)
+            bp.set_attribute("scale", "%.4f" % sk)
+            prop = w.try_spawn_actor(bp, carla.Transform(carla.Location(x=x0, y=y0, z=0.039)))
+            r = dict(spawn=prop is not None)
+            if prop is not None:
+                for d in (8.0, 6.0):
+                    cam, buf = kamera_dika(carla, w, carla.Transform(carla.Location(x=x0 - d, y=y0, z=2.0), carla.Rotation(pitch=-15)))
+                    im = ambil(w, buf); cam.destroy()
+                    cv2.imwrite(os.path.join(OUT, "skala_%.2f_%dm.png" % (sk, d)), im)
+                    beda = np.abs(im.astype(np.int16) - kosong[d].astype(np.int16)).max(axis=2) > 25
+                    rd = dict(piksel_berubah=int(beda.sum()))
+                    if yolo is not None:
+                        res = yolo(im, imgsz=320, conf=0.05, verbose=False)[0]
+                        rd["yolo_n"] = int(len(res.boxes))
+                        rd["yolo_conf_maks"] = float(res.boxes.conf.max()) if len(res.boxes) else 0.0
+                    r["%dm" % d] = rd
+                prop.destroy()
+                w.tick()
+            hasil["skala"]["%.2f" % sk] = r
+    finally:
+        g.nyalakan_semua()
+    acuan = hasil["skala"].get("1.00", {}).get("8m", {}).get("piksel_berubah")
+    if acuan:
+        for k, r in hasil["skala"].items():
+            if "8m" in r:
+                r["rasio_luas_vs_skala1"] = round(r["8m"]["piksel_berubah"] / acuan, 4)
+                r["rasio_harapan"] = round(float(k) ** 2, 4)
+    kecil = [r for k, r in hasil["skala"].items() if float(k) < 1.0 and "rasio_luas_vs_skala1" in r]
+    hasil["lulus"] = bool(kecil) and all(0.0 < r["rasio_luas_vs_skala1"] < 0.25 for r in kecil)
+    json.dump(hasil, open(os.path.join(OUT, "skala.json"), "w"), indent=1)
+    print(json.dumps(hasil, indent=1))
+    print("Lulus = lubang kecil tampak (piksel berubah > 0) dan luasnya jauh lebih kecil dari skala 1. "
+          "Lihat skala_*.png. YOLO tidak melihat lubang kecil = temuan persepsi, bukan kegagalan uji.")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("perintah", choices=["slot", "toggle", "spawn", "kecepatan", "azimut", "semua"])
+    ap.add_argument("perintah", choices=["slot", "toggle", "spawn", "skala", "kecepatan", "azimut", "semua"])
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=2000)
     ap.add_argument("--gt", default=os.path.normpath(os.path.join(DIR, "..", "alat_carla", "pothole_gt_v2_lengkap.json")))
     ap.add_argument("--dir_dika", default=os.path.normpath(os.path.join(DIR, "..", "10_runner", "DQN_Akselerasi vertikal")))
     ap.add_argument("--mesh", default="", help="mesh_path aset lubang untuk uji spawn")
+    ap.add_argument("--skala", type=float, nargs="+", default=[1.0, 0.35, 0.2], help="uji skala (T1/T2)")
     ap.add_argument("--throttle", type=float, nargs="+", default=[0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0])
     ap.add_argument("--kendaraan", nargs="+", default=["vehicle.micro.microlino"])
     ap.add_argument("--throttle_lain", type=float, nargs="+", default=[0.1, 0.15, 0.2, 0.25, 0.3, 0.4],
@@ -281,7 +349,7 @@ def main():
         langkah = ["slot", "toggle", "kecepatan", "azimut"] if a.perintah == "semua" else [a.perintah]
         for p in langkah:
             print("\n===== %s =====" % p)
-            dict(slot=uji_slot, toggle=uji_toggle, spawn=uji_spawn, kecepatan=uji_kecepatan, azimut=uji_azimut)[p](a, carla, c, w)
+            dict(slot=uji_slot, toggle=uji_toggle, spawn=uji_spawn, skala=uji_skala, kecepatan=uji_kecepatan, azimut=uji_azimut)[p](a, carla, c, w)
     finally:
         lepas(w)
 

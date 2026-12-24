@@ -142,8 +142,18 @@ class CarlaEnvSkenario(CarlaEnv):
         self._cuaca_terpasang = None                 # paksa pasang ulang cuaca skenario sesudahnya
         pem = PemeriksaLubang(self.world, carla, self.yolo_model, dev)
         riwayat = []
+        # [21 Des] Hanya lubang ukuran standar yang WAJIB tampak. Lubang kecil (T1/T2, skala < 1) dicek dan
+        # dicatat saja: tidak terdeteksi YOLO adalah hasil eksperimen (gagal persepsi), bukan cacat toggle.
+        standar = [l for l in tl.lubang if float(l.get("skala", 1.0)) >= 0.999]
+        kecil = [l for l in tl.lubang if float(l.get("skala", 1.0)) < 0.999]
+        info_kecil = None
         try:
-            cek = pem.pilih(tl.lubang)
+            if kecil:
+                hk = [pem.cek_satu(l) for l in pem.pilih(kecil)]
+                info_kecil = dict(dicek=len(hk), tampak=sum(h["tampak"] for h in hk), hasil=hk)
+            if not standar:
+                return dict(lolos=True, hanya_kecil=True, kecil=info_kecil)
+            cek = pem.pilih(standar)
             for coba in range(1, maks_coba + 1):
                 hasil = [pem.cek_satu(l) for l in cek]
                 gagal = [h["id"] for h in hasil if not h["tampak"]]
@@ -163,7 +173,7 @@ class CarlaEnvSkenario(CarlaEnv):
             pem.tutup()
         akhir = riwayat[-1]["hasil"]
         return dict(lolos=True, percobaan=len(riwayat), dicek=len(akhir),
-                    conf_min=min(h["conf"] for h in akhir), riwayat=riwayat)
+                    conf_min=min(h["conf"] for h in akhir), riwayat=riwayat, kecil=info_kecil)
 
     def _pasang_faktor(self, f: float, paksa: bool = False):
         """Pasang cuaca untuk faktor transisi f (0 nominal .. 1 target)."""
