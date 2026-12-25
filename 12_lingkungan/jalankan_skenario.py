@@ -52,6 +52,10 @@ ap.add_argument("--tanpa_lanjut", action="store_true", help="jangan lewati seed 
 ap.add_argument("--cek", action="store_true", help="hanya cetak spesifikasi + tata letak (tanpa CARLA)")
 ap.add_argument("--video", type=int, default=0, help="[#45] 1 = rekam video MP4 per episode (citra yang dilihat YOLO "
                 "+ kotak + HUD). Folder run diberi akhiran _video. Perilaku agen tidak berubah")
+ap.add_argument("--kejar", type=int, default=0, help="[26 Des] dengan --video 1: rekam juga kamera kejar "
+                "(belakang-atas mobil, 1280x720) ke kejar_<ep>.mp4. Perilaku agen tidak berubah")
+ap.add_argument("--spectator", type=int, default=0, help="[24 Des] 1 = kamera jendela CARLA mengikuti mobil "
+                "(tampilan saja, perilaku agen tidak berubah)")
 A = ap.parse_args()
 
 sys.path.insert(0, DIR)
@@ -149,6 +153,7 @@ def main():
                            town="train_fix", yolo_model_path=A.yolo,
                            gt_json_path=os.path.join(os.path.dirname(A.gt_v2), "pothole_gt_v2_segmen_dika.json"),
                            weather=carla.WeatherParameters.ClearNoon)
+    env.ikuti_spectator = bool(A.spectator)
     with open(os.path.join(run_dir, "grid_slot.json"), "w") as f:
         json.dump(dict(ringkas=env.grid.ringkas(), peta=env.grid.peta, nama=env.grid.nama), f, indent=1)
     if env.grid.tidak_ketemu:
@@ -167,7 +172,7 @@ def main():
     perekam = None
     if A.video:                         # [#45]
         from perekam_video import PerekamVideo
-        perekam = PerekamVideo(env)
+        perekam = PerekamVideo(env, kejar=bool(A.kejar))
     f_ring = open(os.path.join(run_dir, "ringkasan_episode.csv"), "w", newline="")
     w_ring = csv.writer(f_ring)
     w_ring.writerow(["episode", "seed", "kode", "tingkat", "mode", "backend", "n_lubang", "sidik_tata_letak",
@@ -188,6 +193,10 @@ def main():
             gt_path = os.path.join(run_dir, "gt_%s.json" % nama)
             info_siap = env.siapkan_episode(sp, gt_path)
             state = env.reset()
+            if perekam is not None:
+                perekam.buka(os.path.join(run_dir, "video_%s.mp4" % ("ep%03d_seed%d" % (ep, seed))),
+                             "%s t%d %s | seed %d" % (A.kode, A.tingkat, A.mode, seed))
+                perekam.pasang_kejar()
             geo = env.ukur_geometri_kendaraan()
             persepsi = env.rekam_persepsi
             log = LoggerEpisode(run_dir, ep, seed, simpan_fitur=bool(A.simpan_fitur), n_aksi=env.num_actions)
@@ -196,9 +205,6 @@ def main():
             done, step, total, info, reward = False, 0, 0.0, {}, 0.0
             langkah_onset = None                # baris pertama yang frame-nya dirender dengan f_transisi > 0
             q_kepala = []
-            if perekam is not None:
-                perekam.buka(os.path.join(run_dir, "video_%s.mp4" % nama),
-                             "%s t%d %s | seed %d" % (A.kode, A.tingkat, A.mode, seed))
             while not done and step < A.maks_langkah:
                 pose = _pose(env)
                 f_tr = env._f_terpasang if env.transisi is not None else 1.0

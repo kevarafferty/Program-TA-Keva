@@ -9,10 +9,15 @@ Dipakai oleh jalankan_skenario.py --video 1 (lihat rekam_video_matriks.py).
 
 [17 Des] Video ditulis dulu ke tmp_<nama>.mp4 dan baru diganti nama menjadi <nama>.mp4 kalau episode selesai
 normal (tutup(selesai=True)). Episode yang terputus karena CARLA crash tidak lagi terhitung "sudah ada".
+
+[26 Des] Kamera kejar (opsional, kejar=True): kamera RGB tambahan 1280x720 di belakang-atas mobil (7 m, 3,5 m,
+pitch -15, sama dengan --spectator), ditulis ke kejar_<nama>.mp4. Hanya merekam: tidak masuk ke YOLO, state,
+atau aksi agen. Dipasang sesudah env.reset() (pasang_kejar) dan dilepas di tutup().
 """
 from __future__ import annotations
 
 import os
+import time
 
 import cv2
 import numpy as np
@@ -38,8 +43,14 @@ class _ProksiYolo:
 
 
 class PerekamVideo:
-    def __init__(self, env, fps: float = 20.0):     # 1 langkah = 0,05 s → video waktu nyata
+    def __init__(self, env, fps: float = 20.0, kejar: bool = False):     # 1 langkah = 0,05 s → video waktu nyata
         self.env = env
+        self.kejar = kejar
+        self.kam_kejar = None
+        self.w_kejar = None
+        self.img_kejar = None
+        self.frame_kejar = -1
+        self.path_kejar = self.path_kejar_tmp = None
         self.fps = fps
         self.proksi = _ProksiYolo(env.yolo_model)
         env.yolo_model = self.proksi
@@ -55,6 +66,51 @@ class PerekamVideo:
         self.path_tmp = os.path.join(d, "tmp_" + b)
         self.n_frame = 0
         self.proksi.img = self.proksi.res = None
+        if self.kejar:
+            self.path_kejar = os.path.join(d, "kejar_" + b.replace("video_", "", 1))
+            self.path_kejar_tmp = os.path.join(d, "tmp_kejar_" + b.replace("video_", "", 1))
+
+    def pasang_kejar(self, lebar: int = 1280, tinggi: int = 720):
+        """Pasang kamera kejar ke mobil episode ini. Panggil sesudah env.reset(). Gagal = video kejar dilewati."""
+        if not self.kejar or self.env.vehicle is None:
+            return
+        try:
+            import carla
+            bp = self.env.world.get_blueprint_library().find("sensor.camera.rgb")
+            bp.set_attribute("image_size_x", str(lebar))
+            bp.set_attribute("image_size_y", str(tinggi))
+            bp.set_attribute("fov", "90")
+            tf = carla.Transform(carla.Location(x=-7.0, z=3.5), carla.Rotation(pitch=-15.0))
+            self.img_kejar, self.frame_kejar = None, -1
+            self.kam_kejar = self.env.world.spawn_actor(bp, tf, attach_to=self.env.vehicle)
+            self.kam_kejar.listen(self._terima_kejar)
+        except Exception as e:
+            print("⚠️  kamera kejar gagal dipasang: %s (video kamera YOLO tetap direkam)" % e)
+            self.kam_kejar = None
+
+    def _terima_kejar(self, image):
+        a = np.frombuffer(image.raw_data, dtype=np.uint8).reshape((image.height, image.width, 4))
+        self.img_kejar = a[:, :, :3].copy()
+        self.frame_kejar = image.frame
+
+    def _tulis_kejar(self, step, action, pose, info):
+        if self.kam_kejar is None:
+            return
+        target = getattr(self.env, "world_frame", -1)
+        t0 = time.perf_counter()
+        while self.frame_kejar < target and time.perf_counter() - t0 < 1.0:
+            time.sleep(0.001)
+        if self.img_kejar is None:
+            return
+        im = np.ascontiguousarray(self.img_kejar).copy()
+        h, w = im.shape[:2]
+        if self.w_kejar is None:
+            self.w_kejar = cv2.VideoWriter(self.path_kejar_tmp, cv2.VideoWriter_fourcc(*"mp4v"), self.fps, (w, h))
+        t = "%s | t %.1f s | aksi %s | v %.1f km/j | hit %s" % (self.judul, step * 0.05, NAMA_AKSI.get(int(action), action),
+                                                             pose.get("v_kmh", 0.0), info.get("hits", 0))
+        cv2.rectangle(im, (0, 0), (w, 34), (0, 0, 0), -1)
+        cv2.putText(im, t, (10, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2, cv2.LINE_AA)
+        self.w_kejar.write(im)
 
     def _writer(self, h, w):
         if self.w is None:
@@ -64,6 +120,7 @@ class PerekamVideo:
         return self.w
 
     def tulis(self, step, action, q, pose, info, f_tr):
+        self._tulis_kejar(step, action, pose, info)
         img = self.proksi.img
         if img is None:
             return
@@ -104,6 +161,19 @@ class PerekamVideo:
     def tutup(self, selesai: bool = False):
         """selesai=True: episode berakhir normal -> tmp_<nama>.mp4 diganti nama menjadi <nama>.mp4.
         selesai=False (crash/Ctrl+C): berkas tmp_ dibiarkan sebagai sisa, tidak dianggap video jadi."""
+        if self.kam_kejar is not None:
+            try:
+                self.kam_kejar.stop()
+                self.kam_kejar.destroy()
+            except Exception:
+                pass
+            self.kam_kejar = None
+        if self.w_kejar is not None:
+            self.w_kejar.release()
+            self.w_kejar = None
+            if selesai:
+                os.replace(self.path_kejar_tmp, self.path_kejar)
+                print("VIDEO KEJAR %s" % self.path_kejar)
         if self.w is not None:
             self.w.release()
             self.w = None
